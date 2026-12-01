@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>瞄准训练 | GlideForge 疾锻</title>
+<meta name="description" content="免费在线瞄准训练：30 秒点靶挑战，测命中数、准确率和平均反应，FPS 拉枪手感天天练。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+:root{--bg:#ffffff;--bg2:#f4f7fb;--card:#ffffff;--blue:#2f7df6;--blue2:#1e5fd0;--text:#182233;--muted:#5d6d84;--line:#dde5f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand img{height:38px;border-radius:6px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--muted);text-decoration:none;font-size:15px}
+.links a:hover,.links a.on{color:var(--blue)}
+.lang-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+.hero{padding:150px 24px 16px;text-align:center;max-width:860px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5.5vw,52px);font-weight:900;letter-spacing:.5px;margin-bottom:14px}
+.hero p{color:var(--muted);font-size:17px}
+.wrap{max-width:960px;margin:0 auto;padding:16px 20px 30px}
+.stats{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.stat{border:1px solid var(--line);border-radius:14px;background:var(--card);padding:12px 22px;text-align:center;min-width:118px}
+.stat .v{font-size:26px;font-weight:900;color:var(--blue)}
+.stat .k{font-size:13px;color:var(--muted)}
+#arena{position:relative;border:1px solid var(--line);border-radius:16px;background:var(--bg2);height:440px;overflow:hidden;cursor:crosshair;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#target{position:absolute;border-radius:50%;background:radial-gradient(circle at center,#fff 0 18%,#e5484d 19% 42%,#fff 43% 62%,#e5484d 63% 100%);box-shadow:0 4px 16px rgba(0,0,0,.25);cursor:pointer;display:none}
+#msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:20px}
+#msg .big{font-size:26px;font-weight:900}
+#msg .small{color:var(--muted);font-size:15px}
+.abtn{background:var(--blue);border:1px solid var(--blue);color:#fff;border-radius:8px;padding:11px 30px;font-size:16px;font-weight:700;cursor:pointer}
+.row-btn{text-align:center;margin-top:16px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:14px}
+#best{text-align:center;margin-top:8px;font-size:15px}
+#best strong{color:var(--blue)}
+.tie{text-align:center;padding:22px 24px 70px;color:var(--muted);font-size:15px}
+.tie a{color:var(--blue);font-weight:700;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:34px 24px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:640px){.links{display:none}#arena{height:360px}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="GlideForge logo"><span>GlideForge</span></a>
+  <div class="links">
+    <a href="index.html" data-i18n="nav.home">首页</a>
+    <a href="index.html#tests" class="on" data-i18n="nav.tests">测试中心</a>
+    <a href="tech.html" data-i18n="nav.tech">科技小站</a>
+    <a href="fun.html" data-i18n="nav.fun">娱乐专区</a>
+    <a href="finder.html" data-i18n="nav.finder">选垫器</a>
+    <a href="index.html#contact" data-i18n="nav.contact">联系我们</a>
+  </div>
+  <button class="lang-btn" id="langBtn">EN</button>
+</nav>
+
+<header class="hero">
+  <h1 data-i18n="hero.h1">瞄准训练</h1>
+  <p data-i18n="hero.sub">30 秒，靶子随机出现、大小随机变。点得越快、越准，分越高——开游戏前热手的最好方式。</p>
+</header>
+
+<main class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="v" id="sTime">30.0</div><div class="k" data-i18n="st.time">剩余时间（秒）</div></div>
+    <div class="stat"><div class="v" id="sHits">0</div><div class="k" data-i18n="st.hits">命中</div></div>
+    <div class="stat"><div class="v" id="sAcc">—</div><div class="k" data-i18n="st.acc">准确率</div></div>
+    <div class="stat"><div class="v" id="sAvg">—</div><div class="k" data-i18n="st.avg">平均每靶（毫秒）</div></div>
+    <div class="stat"><div class="v" id="sScore">0</div><div class="k" data-i18n="st.score">得分</div></div>
+  </div>
+  <div id="arena">
+    <div id="target"></div>
+    <div id="msg">
+      <div class="big" data-i18n="msg.ready">准备好了吗？</div>
+      <div class="small" data-i18n="msg.how">点「开始」后靶子会随机出现，尽快点中它。点空扣准确率，连点有节奏分加成。</div>
+      <button class="abtn" id="startBtn" data-i18n="msg.start">开始训练</button>
+    </div>
+  </div>
+  <div id="best"></div>
+  <p class="note" data-i18n="note">小提示：分数低先别怪鼠标——把 eDPI 降一点、垫子换大一点，再回来测一次，差别很明显。</p>
+</main>
+
+<p class="tie"><span data-i18n="tie.t">手热了？顺手测测你的点击速度。</span> <a href="cps.html" data-i18n="tie.a">去测 CPS →</a></p>
+
+<footer>
+  <p>© 2026 GlideForge™. <span data-i18n="footer.rights">保留所有权利。</span> · <a href="index.html">gfpad.com</a></p>
+</footer>
+
+<script>
+const I18N = {
+en: {"nav.home":"Home","nav.tests":"Test Center","nav.tech":"Tech Lab","nav.fun":"Fun Zone","nav.finder":"Pad Finder","nav.contact":"Contact",
+"hero.h1":"Aim Trainer","hero.sub":"30 seconds. Targets pop up at random spots and sizes — the faster and cleaner you click, the higher you score. The best warm-up before you queue.",
+"st.time":"Time Left (s)","st.hits":"Hits","st.acc":"Accuracy","st.avg":"Avg per Target (ms)","st.score":"Score",
+"msg.ready":"Ready?","msg.how":"Hit Start and targets appear at random — click them fast. Misses hurt your accuracy; streaks add bonus points.",
+"msg.start":"Start","msg.again":"Train Again","msg.done":"Time's up!",
+"note":"Tip: low score? Don't blame the mouse yet — drop your eDPI a bit, get a bigger pad, then run it again. The difference is obvious.",
+"tie.t":"Warmed up? Check your click speed too.","tie.a":"Test your CPS →","footer.rights":"All rights reserved.",
+"best":"Your best: ","result":"Hits {h} · Accuracy {a} · Avg {v} ms/target"},
+zh: {"nav.home":"首页","nav.tests":"测试中心","nav.tech":"科技小站","nav.fun":"娱乐专区","nav.finder":"选垫器","nav.contact":"联系我们",
+"hero.h1":"瞄准训练","hero.sub":"30 秒，靶子随机出现、大小随机变。点得越快、越准，分越高——开游戏前热手的最好方式。",
+"st.time":"剩余时间（秒）","st.hits":"命中","st.acc":"准确率","st.avg":"平均每靶（毫秒）","st.score":"得分",
+"msg.ready":"准备好了吗？","msg.how":"点「开始」后靶子会随机出现，尽快点中它。点空扣准确率，连点有节奏分加成。",
+"msg.start":"开始训练","msg.again":"再练一次","msg.done":"时间到！",
+"note":"小提示：分数低先别怪鼠标——把 eDPI 降一点、垫子换大一点，再回来测一次，差别很明显。",
+"tie.t":"手热了？顺手测测你的点击速度。","tie.a":"去测 CPS →","footer.rights":"保留所有权利。",
+"best":"你的最佳成绩：","result":"命中 {h} · 准确率 {a} · 平均 {v} 毫秒/靶"}};
+let lang = "zh";
+try { lang = localStorage.getItem("gf-lang-v2") || "zh"; } catch(e) {}
+const T = k => I18N[lang][k] || k;
+function apply(l){
+  lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[l][k]) el.innerHTML = I18N[l][k];
+  });
+  document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
+  document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  try { localStorage.setItem("gf-lang-v2", l); } catch(e) {}
+  showBest();
+}
+document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
+
+const arena = document.getElementById("arena");
+const target = document.getElementById("target");
+const msg = document.getElementById("msg");
+let playing = false, hits = 0, clicks = 0, score = 0, streak = 0;
+let startT = 0, lastHitT = 0, totalReact = 0, timer = null, deadline = 0;
+
+function showBest(){
+  let b = null;
+  try { b = +localStorage.getItem("gf-aim-best") || null; } catch(e) {}
+  document.getElementById("best").innerHTML = b ? T("best") + "<strong>" + b + "</strong>" : "";
+}
+function stats(){
+  document.getElementById("sHits").textContent = hits;
+  document.getElementById("sAcc").textContent = clicks ? Math.round(hits / clicks * 100) + "%" : "—";
+  document.getElementById("sAvg").textContent = hits ? Math.round(totalReact / hits) : "—";
+  document.getElementById("sScore").textContent = score;
+}
+function spawn(){
+  const r = arena.getBoundingClientRect();
+  const size = 34 + Math.random() * 46;
+  const x = 6 + Math.random() * (r.width - size - 12);
+  const y = 6 + Math.random() * (r.height - size - 12);
+  target.style.width = target.style.height = size + "px";
+  target.style.left = x + "px"; target.style.top = y + "px";
+  target.style.display = "block";
+  lastHitT = performance.now();
+}
+function end(){
+  playing = false;
+  target.style.display = "none";
+  clearInterval(timer);
+  document.getElementById("sTime").textContent = "0.0";
+  let b = 0;
+  try { b = +localStorage.getItem("gf-aim-best") || 0; if (score > b) localStorage.setItem("gf-aim-best", score); } catch(e) {}
+  msg.innerHTML = "";
+  const big = document.createElement("div"); big.className = "big"; big.textContent = T("msg.done");
+  const small = document.createElement("div"); small.className = "small";
+  small.textContent = T("result").replace("{h}", hits).replace("{a}", (clicks ? Math.round(hits / clicks * 100) + "%" : "—")).replace("{v}", hits ? Math.round(totalReact / hits) : "—");
+  const btn = document.createElement("button"); btn.className = "abtn"; btn.textContent = T("msg.again");
+  btn.addEventListener("click", start);
+  msg.append(big, small, btn);
+  msg.style.display = "flex";
+  showBest();
+}
+function start(){
+  hits = 0; clicks = 0; score = 0; streak = 0; totalReact = 0;
+  stats();
+  msg.style.display = "none";
+  playing = true;
+  startT = performance.now();
+  deadline = startT + 30000;
+  spawn();
+  clearInterval(timer);
+  timer = setInterval(() => {
+    const left = Math.max(0, deadline - performance.now());
+    document.getElementById("sTime").textContent = (left / 1000).toFixed(1);
+    if (left <= 0) end();
+  }, 50);
+}
+target.addEventListener("pointerdown", e => {
+  e.stopPropagation();
+  if (!playing) return;
+  clicks++;
+  hits++;
+  streak++;
+  const now = performance.now();
+  totalReact += now - lastHitT;
+  score += 100 + Math.min(50, streak * 2);
+  stats();
+  spawn();
+});
+arena.addEventListener("pointerdown", () => {
+  if (!playing) return;
+  clicks++;
+  streak = 0;
+  stats();
+});
+document.getElementById("startBtn").addEventListener("click", start);
+apply(lang);
+</script>
+</body>
+</html>
