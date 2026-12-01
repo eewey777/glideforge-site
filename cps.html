@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPS 点击速度测试 | GlideForge 疾锻</title>
+<meta name="description" content="你一秒到底能点几下？5 秒、10 秒、30 秒三档 CPS 点击速度测试，测完看看你是什么段位。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+:root{--bg:#ffffff;--bg2:#f4f7fb;--card:#ffffff;--blue:#2f7df6;--blue2:#1e5fd0;--text:#182233;--muted:#5d6d84;--line:#dde5f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand img{height:38px;border-radius:6px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--muted);text-decoration:none;font-size:15px}
+.links a:hover,.links a.on{color:var(--blue)}
+.lang-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+.hero{padding:150px 24px 20px;text-align:center;max-width:860px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5.5vw,52px);font-weight:900;letter-spacing:.5px;margin-bottom:14px}
+.hero p{color:var(--muted);font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:20px 24px 30px}
+.durs{display:flex;gap:12px;justify-content:center;margin-bottom:18px}
+.durs button{background:var(--bg2);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 26px;font-size:16px;font-weight:700;cursor:pointer}
+.durs button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+#arena{border-radius:20px;border:1px solid var(--line);background:var(--bg2);min-height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+#arena.run{background:#e8f1fe;border-color:var(--blue)}
+#arena .big{font-size:clamp(34px,6vw,54px);font-weight:900;margin-bottom:8px}
+#arena .small{color:var(--muted);font-size:16px}
+#rank{font-size:20px;font-weight:800;color:var(--blue);min-height:30px;margin-top:8px;text-align:center}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:22px}
+.stats div{background:var(--bg2);padding:18px 8px;text-align:center}
+.stats strong{display:block;font-size:26px;color:var(--blue)}
+.stats span{color:var(--muted);font-size:13px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:18px}
+.tie{text-align:center;padding:26px 24px 70px;color:var(--muted);font-size:15px}
+.tie a{color:var(--blue);font-weight:700;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:34px 24px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:640px){.links{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="GlideForge logo"><span>GlideForge</span></a>
+  <div class="links">
+    <a href="index.html" data-i18n="nav.home">首页</a>
+    <a href="index.html#products" data-i18n="nav.products">产品</a>
+    <a href="tech.html" data-i18n="nav.tech">科技小站</a>
+    <a href="fun.html" class="on" data-i18n="nav.fun">娱乐专区</a>
+    <a href="finder.html" data-i18n="nav.finder">选垫器</a>
+    <a href="index.html#contact" data-i18n="nav.contact">联系我们</a>
+  </div>
+  <button class="lang-btn" id="langBtn">EN</button>
+</nav>
+
+<header class="hero">
+  <h1 data-i18n="hero.h1">CPS 点击速度测试</h1>
+  <p data-i18n="hero.sub">选一个时长，点下面的大框开始——在时间走完之前，你能点多少下？普通玩家大约每秒 6 下。</p>
+</header>
+
+<main class="wrap">
+  <div class="durs">
+    <button data-dur="5">5s</button>
+    <button data-dur="10" class="on">10s</button>
+    <button data-dur="30">30s</button>
+  </div>
+  <div id="arena">
+    <div class="big" id="arenaBig">🖱️ 点我开始</div>
+    <div class="small" id="arenaSmall">第一次点击就开始计时</div>
+  </div>
+  <div id="rank"></div>
+  <div class="stats">
+    <div><strong id="stCps">—</strong><span data-i18n="st.cps">每秒点击 (CPS)</span></div>
+    <div><strong id="stClicks">0</strong><span data-i18n="st.clicks">点击数</span></div>
+    <div><strong id="stTime">0.0s</strong><span data-i18n="st.time">已用时间</span></div>
+    <div><strong id="stBest">—</strong><span data-i18n="st.best">最佳 CPS</span></div>
+  </div>
+  <p class="note" data-i18n="note">小提示：30 秒档拼的是耐力，手速会越点越慢；5 秒档拼爆发。微动开关回弹快的鼠标，点起来更跟手。</p>
+</main>
+
+<p class="tie"><span data-i18n="tie.t">点得快，还要反应快。</span> <a href="fun.html" data-i18n="tie.a">试试反应力挑战 →</a></p>
+
+<footer>
+  <p>© 2026 GlideForge™. <span data-i18n="footer.rights">保留所有权利。</span> · <a href="index.html">gfpad.com</a></p>
+</footer>
+
+<script>
+const I18N = {
+en: {
+"nav.home":"Home","nav.products":"Products","nav.tech":"Tech Lab","nav.fun":"Fun Zone","nav.finder":"Pad Finder","nav.contact":"Contact",
+"hero.h1":"CPS Click Speed Test",
+"hero.sub":"Pick a duration, click the big box to start — how many clicks can you land before time runs out? Average players manage about 6 clicks per second.",
+"st.cps":"Clicks / sec (CPS)","st.clicks":"Clicks","st.time":"Time","st.best":"Best CPS",
+"note":"Tip: the 30s round tests stamina — everyone slows down. The 5s round is pure burst. A mouse with a crisp, fast-rebound switch genuinely helps.",
+"tie.t":"Fast clicks are only half of it — reactions matter too.","tie.a":"Try the Reaction Challenge →","footer.rights":"All rights reserved.",
+"g.start":"🖱️ Click to Start","g.how":"The timer starts on your first click",
+"g.left":"s left","g.done":"Time!","g.again":"Click to go again",
+"r1":"🐢 Warming up — shake that hand loose and retry","r2":"👍 Right at the average line","r3":"🔥 Fast hands — above most players","r4":"⚡ Pro-tier clicking","r5":"🚀 Beyond human — your mouse fears you"
+},
+zh: {
+"nav.home":"首页","nav.products":"产品","nav.tech":"科技小站","nav.fun":"娱乐专区","nav.finder":"选垫器","nav.contact":"联系我们",
+"hero.h1":"CPS 点击速度测试",
+"hero.sub":"选一个时长，点下面的大框开始——在时间走完之前，你能点多少下？普通玩家大约每秒 6 下。",
+"st.cps":"每秒点击 (CPS)","st.clicks":"点击数","st.time":"已用时间","st.best":"最佳 CPS",
+"note":"小提示：30 秒档拼的是耐力，手速会越点越慢；5 秒档拼爆发。微动开关回弹快的鼠标，点起来更跟手。",
+"tie.t":"点得快，还要反应快。","tie.a":"试试反应力挑战 →","footer.rights":"保留所有权利。",
+"g.start":"🖱️ 点我开始","g.how":"第一次点击就开始计时",
+"g.left":"秒","g.done":"时间到！","g.again":"点一下再来一局",
+"r1":"🐢 还在热身——甩甩手再来","r2":"👍 刚好在平均线上","r3":"🔥 快手，比大多数玩家都快","r4":"⚡ 职业级手速","r5":"🚀 已经超出人类范畴了"
+}};
+let lang = "zh";
+try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+const T = k => I18N[lang][k] || k;
+function apply(l){
+  lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[l][k]) el.innerHTML = I18N[l][k];
+  });
+  document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
+  document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+  reset();
+}
+document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
+
+// ---------- CPS game ----------
+const arena = document.getElementById("arena");
+const big = document.getElementById("arenaBig");
+const small = document.getElementById("arenaSmall");
+const rankEl = document.getElementById("rank");
+let dur = 10, clicks = 0, startAt = 0, raf = null, running = false;
+let best = null;
+try { best = parseFloat(localStorage.getItem("gf-cps-best")) || null; } catch(e) {}
+
+function rankFor(cps){
+  if (cps < 4) return T("r1");
+  if (cps < 6.5) return T("r2");
+  if (cps < 8.5) return T("r3");
+  if (cps < 11) return T("r4");
+  return T("r5");
+}
+function showBest(){
+  document.getElementById("stBest").textContent = best ? best.toFixed(1) : "—";
+}
+function reset(){
+  cancelAnimationFrame(raf);
+  running = false; clicks = 0;
+  arena.className = "";
+  big.textContent = T("g.start");
+  small.textContent = T("g.how");
+  rankEl.textContent = "";
+  document.getElementById("stCps").textContent = "—";
+  document.getElementById("stClicks").textContent = "0";
+  document.getElementById("stTime").textContent = "0.0s";
+  showBest();
+}
+function tick(){
+  const el = (performance.now() - startAt) / 1000;
+  const left = Math.max(0, dur - el);
+  document.getElementById("stTime").textContent = Math.min(el, dur).toFixed(1) + "s";
+  document.getElementById("stClicks").textContent = clicks;
+  document.getElementById("stCps").textContent = el > 0.2 ? (clicks / Math.min(el, dur)).toFixed(1) : "—";
+  big.textContent = clicks + "";
+  small.textContent = left.toFixed(1) + " " + T("g.left");
+  if (left <= 0) { finish(); return; }
+  raf = requestAnimationFrame(tick);
+}
+function finish(){
+  running = false;
+  arena.className = "";
+  const cps = clicks / dur;
+  big.textContent = T("g.done") + " " + cps.toFixed(1) + " CPS";
+  small.textContent = T("g.again");
+  rankEl.textContent = rankFor(cps);
+  if (!best || cps > best) {
+    best = cps;
+    try { localStorage.setItem("gf-cps-best", best); } catch(e) {}
+  }
+  showBest();
+}
+arena.addEventListener("pointerdown", (e) => {
+  e.preventDefault();
+  if (!running) {
+    if (big.textContent !== T("g.start") && rankEl.textContent === "" && clicks > 0) { /* mid-state guard */ }
+    reset();
+    running = true;
+    arena.className = "run";
+    clicks = 1;
+    startAt = performance.now();
+    tick();
+    return;
+  }
+  clicks++;
+});
+document.querySelectorAll(".durs button").forEach(b => {
+  b.addEventListener("click", () => {
+    document.querySelectorAll(".durs button").forEach(x => x.classList.remove("on"));
+    b.classList.add("on");
+    dur = parseInt(b.getAttribute("data-dur"));
+    reset();
+  });
+});
+apply(lang);
+</script>
+</body>
+</html>

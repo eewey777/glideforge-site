@@ -15,10 +15,10 @@ const I18N = {
 en: {
 "meta.title":"GlideForge — Pro Gaming Mouse Pads",
 "nav.products":"Products","nav.why":"Why Us","nav.specs":"Specs","nav.story":"Our Story","nav.contact":"Contact",
-"nav.tech":"Tech Lab","nav.fun":"Fun Zone",
-"explore.title":"More From the Forge","explore.tech.tag":"TECH LAB","explore.tech.t":"Gear Tech, No Marketing Fog","explore.tech.d":"Polling rates, sensors, rapid triggers and pad science — explained the way we'd explain it across the counter in our own store.","explore.go1":"Enter →","explore.fun.tag":"FUN ZONE","explore.fun.t":"The Reaction Challenge","explore.fun.d":"Think your hands are fast? Wait for green, click, and get your rank — average human is ~250ms. Beat 180 and you're lightning.","explore.go2":"Play →",
-"explore.finder.tag":"PAD FINDER","explore.finder.t":"Three Questions, Your Pad","explore.finder.d":"Your game, your sensitivity, your desk — answer three questions and get the pad that actually fits how you play.","explore.go3":"Find My Pad →","explore.edpi.tag":"E-DPI TOOL","explore.edpi.t":"eDPI Calculator","explore.edpi.d":"Convert your DPI and in-game sens into eDPI and cm/360, see how you stack up against the pro ranges.","explore.go4":"Calculate →","explore.conv.tag":"SENS CONVERTER","explore.conv.t":"Sensitivity Converter","explore.conv.d":"Switching games? Convert your sensitivity between Valorant, CS2, Apex and Overwatch 2 at the same cm/360 — your aim feels identical.","explore.go5":"Convert →","explore.desk.tag":"DESK CHECK","explore.desk.t":"Will It Fit Your Desk?","explore.desk.d":"Enter your desk size and keyboard layout — see which pads fit, and whether your mouse has room for a full 360 at your sensitivity.","explore.go6":"Check My Desk →","notify.title":"Get Notified at Launch","notify.text":"Final photos and pricing are on the way. Tell us which pad you want and leave your email — we'll send exactly one email when it launches. No spam, no sharing your address.","notify.models":"Which pad(s) do you want?","notify.email":"Email *","notify.send":"Notify Me","notify.note":"Submitting opens your email app with a short pre-filled sign-up — just press send. One launch email, that's it.",
-"form.title":"Send an Inquiry","form.name":"Your name *","form.email":"Email *","form.company":"Company","form.type":"Inquiry type","form.type1":"Bulk Orders","form.type2":"OEM & Custom","form.type3":"Distribution","form.models":"Models you're interested in","form.qty":"Estimated quantity","form.dest":"Destination country","form.msg":"Message","form.send":"Prepare Inquiry Email","form.note":"Submitting opens your email app with everything pre-filled — just press send. Nothing leaves your device until you do.",
+"nav.tech":"Tech Lab","nav.fun":"Fun Zone","nav.tools":"Toolbox",
+"explore.title":"The Player Toolbox","explore.tech.tag":"TECH LAB","explore.tech.t":"Gear Tech, No Marketing Fog","explore.tech.d":"Polling rates, sensors, rapid triggers and pad science — explained the way we'd explain it across the counter in our own store.","explore.go1":"Enter →","explore.fun.tag":"FUN ZONE","explore.fun.t":"The Reaction Challenge","explore.fun.d":"Think your hands are fast? Wait for green, click, and get your rank — average human is ~250ms. Beat 180 and you're lightning.","explore.go2":"Play →",
+"explore.finder.tag":"PAD FINDER","explore.finder.t":"Three Questions, Your Pad","explore.finder.d":"Your game, your sensitivity, your desk — answer three questions and get the pad that actually fits how you play.","explore.go3":"Find My Pad →","explore.edpi.tag":"E-DPI TOOL","explore.edpi.t":"eDPI Calculator","explore.edpi.d":"Convert your DPI and in-game sens into eDPI and cm/360, see how you stack up against the pro ranges.","explore.go4":"Calculate →","explore.conv.tag":"SENS CONVERTER","explore.conv.t":"Sensitivity Converter","explore.conv.d":"Switching games? Convert your sensitivity between Valorant, CS2, Apex and Overwatch 2 at the same cm/360 — your aim feels identical.","explore.go5":"Convert →","explore.desk.tag":"DESK CHECK","explore.desk.t":"Will It Fit Your Desk?","explore.desk.d":"Enter your desk size and keyboard layout — see which pads fit, and whether your mouse has room for a full 360 at your sensitivity.","explore.go6":"Check My Desk →","explore.cps.tag":"CLICK TEST","explore.cps.t":"CPS Click Speed Test","explore.cps.d":"How many clicks per second can you really do? Pick 5, 10 or 30 seconds and find out — then try to beat your friends.","explore.go7":"Test →","notify.title":"Order & Wholesale Inquiries","notify.text":"Want a pad, or a wholesale quote? Pick a model and leave your email — we'll get back to you fast. No spam, no sharing your address.","notify.models":"Which pad(s) are you asking about?","notify.email":"Email *","notify.send":"Send Inquiry","notify.note":"Submitting opens your email app with everything pre-filled — just press send.",
+"form.title":"Send an Inquiry","form.name":"Your name *","form.email":"Email *","form.company":"Company","form.type":"Inquiry type","form.type1":"Bulk Orders","form.type2":"OEM & Custom","form.type3":"Distribution","form.models":"Models you're interested in","form.qty":"Estimated quantity","form.dest":"City","form.msg":"Message","form.send":"Prepare Inquiry Email","form.note":"Submitting opens your email app with everything pre-filled — just press send. Nothing leaves your device until you do.",
 "hero.badge":"PRECISION ENGINEERED FOR VICTORY",
 "hero.h1a":"Glide Like Lightning.","hero.h1b":"Strike Like Thunder.",
 "hero.sub":"Pro-grade gaming mouse pads with buttery-smooth surfaces, pixel-precise tracking and marathon-ready durability — built for every clutch moment.",
@@ -53,26 +53,26 @@ en: {
 "faq.q1":"Which size should I choose?","faq.a1":"450 × 400 mm (SWIFT / CONTROL) suits most FPS and MOBA setups. Go TITAN (900 × 400 mm) if you play low-sensitivity with big swipes, or want keyboard and mouse on one surface.",
 "faq.q2":"How do I clean my pad?","faq.a2":"Wipe or hand-wash with lukewarm water and a drop of mild soap, then air-dry flat. Don't machine-wash, bleach, or use harsh solvents — they'll eat the surface coating.",
 "faq.q3":"Does the rubber base smell?","faq.a3":"Natural rubber has a mild smell fresh out of the tube. Air the pad for a day or two and it fades away. We don't mask it with fragrances.",
-"faq.q4":"How fast do wholesale orders ship?","faq.a4":"Orders ship from China and timing depends on quantity and destination. Email us what you need and we'll quote an exact timeline — no vague promises.",
+"faq.q4":"How fast do wholesale orders ship?","faq.a4":"Retail orders ship from Qingdao within 48 hours. Wholesale timing depends on quantity and is confirmed in writing before you pay — no vague promises.",
 "faq.q5":"What if my pad arrives damaged or defective?","faq.a5":"Email us a photo of the issue and we'll make it right — replacement or refund for manufacturing defects like stitching, print or base problems.",
 "contact.b1t":"Bulk Orders","contact.b1d":"Volume pricing by quantity. Tell us the models and counts you need — MOQ and a firm quote by email.",
 "contact.b2t":"OEM & Custom","contact.b2d":"Your artwork, your logo, custom sizes. Samples available; timing confirmed per order.",
 "contact.b3t":"Distribution","contact.b3d":"Regional distributors and resellers welcome. Tell us your market and channels.",
-"contact.tiktok":"Follow us on TikTok",
+"contact.tiktok":"Follow us on TikTok","contact.phone":"Call us: 18660270223",
 "contact.youtube":"Watch us on YouTube",
 "footer.rights":"All rights reserved."
 },
 zh: {
-"meta.title":"GlideForge — 职业电竞鼠标垫",
+"meta.title":"GlideForge 疾锻 — 电竞鼠标垫与玩家工具箱",
 "nav.products":"产品","nav.why":"为什么选我们","nav.specs":"规格","nav.story":"品牌故事","nav.contact":"联系我们",
-"nav.tech":"科技小站","nav.fun":"娱乐专区",
-"explore.title":"不止卖垫子","explore.tech.tag":"科技小站","explore.tech.t":"外设科技，不玩营销雾","explore.tech.d":"回报率、传感器、磁轴快速触发、垫面科学——就按我们在自己店里跟顾客讲的方式讲。","explore.go1":"进去看看 →","explore.fun.tag":"娱乐专区","explore.fun.t":"反应力挑战","explore.fun.d":"觉得自己手快？等变绿、点下去，看看你是什么段位——人类平均约 250 毫秒，低于 180 就是闪电手。","explore.go2":"开始玩 →",
-"explore.finder.tag":"选垫器","explore.finder.t":"三个问题，选出你的垫子","explore.finder.d":"你的游戏、你的灵敏度、你的桌面——回答三个问题，得到真正适合你打法的那一张。","explore.go3":"开始选 →","explore.edpi.tag":"工具","explore.edpi.t":"eDPI 计算器","explore.edpi.d":"把 DPI 和游戏内灵敏度换算成 eDPI 和 cm/360，看看你和职业区间差多远。","explore.go4":"去计算 →","explore.conv.tag":"工具","explore.conv.t":"灵敏度转换器","explore.conv.d":"换游戏不换手感：把灵敏度在 Valorant、CS2、Apex、OW2 之间按相同 cm/360 互换，瞄准感觉保持一致。","explore.go5":"去转换 →","explore.desk.tag":"工具","explore.desk.t":"你的桌子放得下吗？","explore.desk.d":"填桌面尺寸和键盘摆法，立刻看三张垫哪张放得下、鼠标空间够不够按你的灵敏度转一整圈。","explore.go6":"去检查 →","notify.title":"上市时第一时间通知你","notify.text":"实拍图和最终售价还在最后确认中。勾选你想要的型号、留下邮箱，上市时我们只发一封邮件通知你。不发广告、不外传邮箱。","notify.models":"你想要哪张垫？（可多选）","notify.email":"邮箱 *","notify.send":"上市时通知我","notify.note":"提交会打开你的邮件 App，里面是预填好的登记内容，点发送即可。只发这一封上市通知。",
-"form.title":"发送询盘","form.name":"你的姓名 *","form.email":"邮箱 *","form.company":"公司","form.type":"询盘类型","form.type1":"批量采购","form.type2":"OEM 定制","form.type3":"经销合作","form.models":"感兴趣的型号","form.qty":"预计数量","form.dest":"目的国家","form.msg":"留言","form.send":"生成询盘邮件","form.note":"提交后会打开你设备上的邮件应用，内容已经填好，你点发送即可。在你点发送之前，任何信息都不会发出。",
-"hero.badge":"为胜利而生的精准操控",
-"hero.h1a":"疾如闪电，","hero.h1b":"势如雷霆。",
-"hero.sub":"职业级游戏鼠标垫：顺滑表面、像素级精准定位、持久耐用——为每一场关键对决而生。",
-"hero.cta1":"浏览产品线","hero.cta2":"联系我们",
+"nav.tech":"科技小站","nav.fun":"娱乐专区","nav.tools":"工具箱",
+"explore.title":"玩家工具箱","explore.tech.tag":"科技小站","explore.tech.t":"外设科技，不玩营销雾","explore.tech.d":"回报率、传感器、磁轴快速触发、垫面科学——就按我们在自己店里跟顾客讲的方式讲。","explore.go1":"进去看看 →","explore.fun.tag":"娱乐专区","explore.fun.t":"反应力挑战","explore.fun.d":"觉得自己手快？等变绿、点下去，看看你是什么段位——人类平均约 250 毫秒，低于 180 就是闪电手。","explore.go2":"开始玩 →",
+"explore.finder.tag":"选垫器","explore.finder.t":"三个问题，选出你的垫子","explore.finder.d":"你的游戏、你的灵敏度、你的桌面——回答三个问题，得到真正适合你打法的那一张。","explore.go3":"开始选 →","explore.edpi.tag":"工具","explore.edpi.t":"eDPI 计算器","explore.edpi.d":"把 DPI 和游戏内灵敏度换算成 eDPI 和 cm/360，看看你和职业区间差多远。","explore.go4":"去计算 →","explore.conv.tag":"工具","explore.conv.t":"灵敏度转换器","explore.conv.d":"换游戏不换手感：把灵敏度在 Valorant、CS2、Apex、OW2 之间按相同 cm/360 互换，瞄准感觉保持一致。","explore.go5":"去转换 →","explore.desk.tag":"工具","explore.desk.t":"你的桌子放得下吗？","explore.desk.d":"填桌面尺寸和键盘摆法，立刻看三张垫哪张放得下、鼠标空间够不够按你的灵敏度转一整圈。","explore.go6":"去检查 →","explore.cps.tag":"点击测试","explore.cps.t":"CPS 点击速度测试","explore.cps.d":"你一秒到底能点几下？选 5 秒、10 秒或 30 秒，点完就知道——然后发给朋友比一比。","explore.go7":"去测 →","notify.title":"订购咨询","notify.text":"想买哪张垫，或者问批发价？勾选型号、留下邮箱，我们尽快回复你。不发广告、不外传邮箱。","notify.models":"你想咨询哪张垫？（可多选）","notify.email":"邮箱 *","notify.send":"发送咨询","notify.note":"提交会打开你的邮件 App，内容已经预填好，点发送即可。",
+"form.title":"发送询盘","form.name":"你的姓名 *","form.email":"邮箱 *","form.company":"公司","form.type":"询盘类型","form.type1":"批量采购","form.type2":"OEM 定制","form.type3":"经销合作","form.models":"感兴趣的型号","form.qty":"预计数量","form.dest":"所在城市","form.msg":"留言","form.send":"生成询盘邮件","form.note":"提交后会打开你设备上的邮件应用，内容已经填好，你点发送即可。在你点发送之前，任何信息都不会发出。",
+"hero.badge":"免费玩家工具箱 · 打开就用",
+"hero.h1a":"工具、科普、小游戏，","hero.h1b":"全给玩家备齐了。",
+"hero.sub":"选垫器、eDPI 计算器、灵敏度转换、桌面适配、反应力挑战、CPS 点击测试——全部免费，不用注册，打开就用。顺带，也看看我们自己做的鼠标垫。",
+"hero.cta1":"开始用工具","hero.cta2":"看看鼠标垫",
 "hero.s1":"职业级表面","hero.s2":"防脱线包边","hero.s3":"防水涂层","hero.s4":"天然橡胶底",
 "products.title":"产品线",
 "products.swift.tag":"速度版","products.swift.desc":"超顺滑竞速表面，甩枪与跟枪快如闪电。","products.swift.surface":"竞速编织",
@@ -103,12 +103,12 @@ zh: {
 "faq.q1":"尺寸怎么选？","faq.a1":"450×400 mm（SWIFT / CONTROL）适合大多数 FPS 和 MOBA 玩法；低灵敏度、大范围甩枪，或者想把键盘鼠标放同一张垫上，选 TITAN（900×400 mm）。",
 "faq.q2":"鼠标垫怎么清洗？","faq.a2":"温水加一点温和洗涤剂擦拭或手洗，平铺晾干。不要机洗、不要漂白、不要用强溶剂，会伤表面涂层。",
 "faq.q3":"橡胶底有味道吗？","faq.a3":"天然橡胶刚拆筒时有一点淡淡的橡胶味，通风放一两天就散了。我们不用香精去盖它。",
-"faq.q4":"批量订单多久发货？","faq.a4":"货物从中国发出，时效看数量和目的地。把你的需求发邮件给我们，我们会给确切的时间表，不打马虎眼。",
+"faq.q4":"批量订单多久发货？","faq.a4":"零售订单从青岛发出，一般 48 小时内发货；批量订单按数量排期，确认订单时把时效说清，不打马虎眼。",
 "faq.q5":"收到货有问题怎么办？","faq.a5":"把问题拍照发邮件给我们，包边、印刷、底胶这类做工问题，该换换、该退退，我们负责到底。",
 "contact.b1t":"批量订购","contact.b1d":"按数量给批发价。把型号和数量发我们，起订量和正式报价走邮件确认。",
 "contact.b2t":"OEM 定制","contact.b2d":"你的图案、你的 logo、定制尺寸都可以做。可先打样，周期按单确认。",
 "contact.b3t":"经销合作","contact.b3d":"欢迎区域经销商和零售商合作，告诉我们你的市场和渠道。",
-"contact.tiktok":"关注我们的 TikTok",
+"contact.tiktok":"关注我们的 TikTok","contact.phone":"订购热线：18660270223",
 "contact.youtube":"关注我们的 YouTube",
 "footer.rights":"版权所有。"
 }
@@ -126,8 +126,8 @@ function setLang(l){
   try { localStorage.setItem("gf-lang", l); } catch(e) {}
 }
 (function(){
-  let l = "en";
-  try { l = localStorage.getItem("gf-lang") || "en"; } catch(e) {}
+  let l = "zh";
+  try { l = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
   setLang(l);
   document.getElementById("langBtn").addEventListener("click", () => {
     setLang(document.documentElement.lang === "zh-CN" ? "en" : "zh");
@@ -152,7 +152,7 @@ function setLang(l){
       "Inquiry type: " + type,
       "Models: " + models,
       "Estimated quantity: " + (v("fQty") || "-"),
-      "Destination country: " + (v("fDest") || "-"),
+      "City: " + (v("fDest") || "-"),
       "",
       "Message:",
       v("fMsg") || "-"
@@ -171,9 +171,9 @@ function setLang(l){
     const email = (document.getElementById("nEmail").value || "").trim();
     const models = Array.from(document.querySelectorAll(".nModel"))
       .filter(c => c.checked).map(c => c.value).join(", ") || "-";
-    const subject = "GlideForge Launch Notify — " + models;
+    const subject = "GlideForge 订购咨询 — " + models;
     const lines = [
-      "Please notify me when GlideForge launches.",
+      "我想咨询订购 GlideForge 鼠标垫。",
       "Models: " + models,
       "Email: " + email
     ];

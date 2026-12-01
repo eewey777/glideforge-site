@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +7,10 @@
 <meta name="description" content="How fast are your hands, really? Take the GlideForge reaction-time challenge and see your rank.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <style>
-:root{--bg:#07070c;--bg2:#0d0d15;--card:#111118;--blue:#2f7df6;--blue2:#1e5fd0;--text:#f2f4f8;--muted:#9aa3b2;--line:#1e1e2a}
+:root{--bg:#ffffff;--bg2:#f4f7fb;--card:#ffffff;--blue:#2f7df6;--blue2:#1e5fd0;--text:#182233;--muted:#5d6d84;--line:#dde5f0}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(7,7,12,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:20px;letter-spacing:.5px}
 .brand img{height:38px;border-radius:6px}
 .links{display:flex;gap:24px;margin-left:auto}
@@ -22,8 +22,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
 .hero p{color:var(--muted);font-size:17px}
 .wrap{max-width:860px;margin:0 auto;padding:20px 24px 30px}
 #arena{border-radius:20px;border:1px solid var(--line);min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 24px;cursor:pointer;user-select:none;-webkit-user-select:none;transition:background .15s;background:var(--card)}
-#arena.waiting{background:#5a1520}
-#arena.ready{background:#0f7a3d}
+#arena.waiting{background:#d64545;color:#fff}
+#arena.ready{background:#12a150;color:#fff}
 #arena .big{font-size:clamp(30px,5vw,46px);font-weight:900;margin-bottom:10px}
 #arena .small{color:rgba(255,255,255,.75);font-size:16px}
 #arena.idle .small,#arena.done .small{color:var(--muted)}
@@ -110,8 +110,8 @@ zh: {
 "g.againSub":"点一下再来一局。",
 "r1":"⚡ 电竞级手速","r2":"🔥 职业级反应","r3":"🎯 够锋利","r4":"👍 水平在线，还有上升空间","r5":"🐢 热身中……再来一局"
 }};
-let lang = "en";
-try { lang = localStorage.getItem("gf-lang") || "en"; } catch(e) {}
+let lang = "zh";
+try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
 const T = k => I18N[lang][k] || k;
 function apply(l){
   lang = l;

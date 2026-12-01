@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,10 +7,10 @@
 <meta name="description" content="Answer 3 questions and get your GlideForge pad: SWIFT, CONTROL or TITAN — matched to your game, sensitivity and desk.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <style>
-:root{--bg:#07070c;--bg2:#0d0d15;--card:#111118;--blue:#2f7df6;--blue2:#1e5fd0;--text:#f2f4f8;--muted:#9aa3b2;--line:#1e1e2a}
+:root{--bg:#ffffff;--bg2:#f4f7fb;--card:#ffffff;--blue:#2f7df6;--blue2:#1e5fd0;--text:#182233;--muted:#5d6d84;--line:#dde5f0}
 *{margin:0;padding:0;box-sizing:border-box}
 body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
-nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(7,7,12,.85);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:20px;letter-spacing:.5px}
 .brand img{height:38px;border-radius:6px}
 .links{display:flex;gap:24px;margin-left:auto}
@@ -162,8 +162,8 @@ zh: {
 "why.high":"高灵敏靠的是微修正。更强的刹车力让小幅移动干净利落，而不是滑溜溜。",
 "why.big":"你的桌面配得上全桌大战场——用起来。"
 }};
-let lang = "en";
-try { lang = localStorage.getItem("gf-lang") || "en"; } catch(e) {}
+let lang = "zh";
+try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
 const T = k => I18N[lang][k] || k;
 function apply(l){
   lang = l;

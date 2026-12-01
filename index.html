@@ -1,21 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GlideForge — Pro Gaming Mouse Pads</title>
-<meta name="description" content="GlideForge pro-grade gaming mouse pads. Speed, control and XXL desk mats engineered for victory.">
+<title>GlideForge 疾锻 — 电竞鼠标垫与玩家工具箱</title>
+<meta name="description" content="GlideForge 疾锻：免费玩家工具箱（选垫器、eDPI 计算器、灵敏度转换、反应力挑战、CPS 点击测试）与职业级电竞鼠标垫 SWIFT / CONTROL / TITAN。">
 <!-- Open Graph / 分享预览卡 -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="GlideForge">
-<meta property="og:title" content="GlideForge — Pro Gaming Mouse Pads">
-<meta property="og:description" content="GlideForge pro-grade gaming mouse pads. Speed, control and XXL desk mats engineered for victory. 疾锻电竞鼠标垫，为胜利而生。">
+<meta property="og:title" content="GlideForge 疾锻 — 电竞鼠标垫与玩家工具箱">
+<meta property="og:description" content="免费玩家工具箱：选垫器、eDPI 计算器、灵敏度转换、反应力挑战、CPS 点击测试；以及职业级电竞鼠标垫 SWIFT / CONTROL / TITAN。">
 <meta property="og:url" content="https://gfpad.com/">
-<meta property="og:locale" content="en_US">
-<meta property="og:locale:alternate" content="zh_CN">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="GlideForge — Pro Gaming Mouse Pads">
-<meta name="twitter:description" content="Pro-grade gaming mouse pads: SWIFT / CONTROL / TITAN. 疾锻，为胜利而生。">
+<meta name="twitter:title" content="GlideForge 疾锻 — 电竞鼠标垫与玩家工具箱">
+<meta name="twitter:description" content="免费玩家工具箱 + 职业级电竞鼠标垫 SWIFT / CONTROL / TITAN。">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -26,6 +26,7 @@
   <button class="lang-btn" id="langBtn">中文</button>
   <button class="menu-btn" aria-label="Menu">☰</button>
   <div class="links">
+    <a href="#explore" data-i18n="nav.tools">Toolbox</a>
     <a href="#products" data-i18n="nav.products">Products</a>
     <a href="#features" data-i18n="nav.why">Why Us</a>
     <a href="#specs" data-i18n="nav.specs">Specs</a>
@@ -45,8 +46,8 @@
     <h1><span data-i18n="hero.h1a">Glide Like Lightning.</span><br><span class="accent" data-i18n="hero.h1b">Strike Like Thunder.</span></h1>
     <p class="sub" data-i18n="hero.sub">Pro-grade gaming mouse pads with buttery-smooth surfaces, pixel-precise tracking and marathon-ready durability — built for every clutch moment.</p>
     <div class="cta-row">
-      <a class="btn primary" href="#products" data-i18n="hero.cta1">Explore the Lineup</a>
-      <a class="btn ghost" href="#contact" data-i18n="hero.cta2">Contact Us</a>
+      <a class="btn primary" href="#explore" data-i18n="hero.cta1">Explore the Lineup</a>
+      <a class="btn ghost" href="#products" data-i18n="hero.cta2">Contact Us</a>
     </div>
     <div class="stats">
       <div data-i18n="hero.s1">Pro-grade surfaces</div>
@@ -57,13 +58,61 @@
   </div>
 </header>
 
+<section id="explore">
+  <h2 data-i18n="explore.title">More From the Forge</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;text-align:left">
+    <article class="card">
+      <div class="tag" data-i18n="explore.tech.tag">TECH LAB</div>
+      <h3 data-i18n="explore.tech.t">Gear Tech, No Marketing Fog</h3>
+      <p data-i18n="explore.tech.d">Polling rates, sensors, rapid triggers and pad science — explained the way we'd explain it across the counter in our own store.</p>
+      <p style="margin-top:16px"><a class="btn ghost" href="tech.html" data-i18n="explore.go1">Enter →</a></p>
+    </article>
+    <article class="card">
+      <div class="tag" data-i18n="explore.fun.tag">FUN ZONE</div>
+      <h3 data-i18n="explore.fun.t">The Reaction Challenge</h3>
+      <p data-i18n="explore.fun.d">Think your hands are fast? Wait for green, click, and get your rank — average human is ~250ms. Beat 180 and you're lightning.</p>
+      <p style="margin-top:16px"><a class="btn ghost" href="fun.html" data-i18n="explore.go2">Play →</a></p>
+    </article>
+    <article class="card">
+      <div class="tag" data-i18n="explore.cps.tag">CLICK TEST</div>
+      <h3 data-i18n="explore.cps.t">CPS Click Speed Test</h3>
+      <p data-i18n="explore.cps.d">How many clicks per second can you really do? Pick 5, 10 or 30 seconds and find out — then try to beat your friends.</p>
+      <p style="margin-top:16px"><a class="btn ghost" href="cps.html" data-i18n="explore.go7">Test →</a></p>
+    </article>
+    <article class="card">
+      <div class="tag" data-i18n="explore.finder.tag">PAD FINDER</div>
+      <h3 data-i18n="explore.finder.t">Three Questions, Your Pad</h3>
+      <p data-i18n="explore.finder.d">Your game, your sensitivity, your desk — answer three questions and get the pad that actually fits how you play.</p>
+      <p style="margin-top:16px"><a class="btn ghost" href="finder.html" data-i18n="explore.go3">Find My Pad →</a></p>
+    </article>
+    <article class="card">
+      <div class="tag" data-i18n="explore.edpi.tag">E-DPI TOOL</div>
+      <h3 data-i18n="explore.edpi.t">eDPI Calculator</h3>
+      <p data-i18n="explore.edpi.d">Convert your DPI and in-game sens into eDPI and cm/360, see how you stack up against the pro ranges.</p>
+      <p style="margin-top:16px"><a class="btn ghost" href="edpi.html" data-i18n="explore.go4">Calculate →</a></p>
+    </article>
+    <article class="card">
+      <div class="tag" data-i18n="explore.conv.tag">SENS CONVERTER</div>
+      <h3 data-i18n="explore.conv.t">Sensitivity Converter</h3>
+      <p data-i18n="explore.conv.d">Switching games? Convert your sensitivity between Valorant, CS2, Apex and Overwatch 2 at the same cm/360 — your aim feels identical.</p>
+      <p style="margin-top:16px"><a class="btn ghost" href="converter.html" data-i18n="explore.go5">Convert →</a></p>
+    </article>
+    <article class="card">
+      <div class="tag" data-i18n="explore.desk.tag">DESK CHECK</div>
+      <h3 data-i18n="explore.desk.t">Will It Fit Your Desk?</h3>
+      <p data-i18n="explore.desk.d">Enter your desk size and keyboard layout — see which pads fit, and whether your mouse has room for a full 360 at your sensitivity.</p>
+      <p style="margin-top:16px"><a class="btn ghost" href="deskfit.html" data-i18n="explore.go6">Check My Desk →</a></p>
+    </article>
+  </div>
+</section>
+
 <section id="products">
   <h2 data-i18n="products.title">The Lineup</h2>
   <div class="cards">
     <article class="card">
       <div class="tag" data-i18n="products.swift.tag">SPEED EDITION</div>
       <h3>GlideForge SWIFT</h3>
-      <div class="price">$24.99</div>
+      <div class="price">参考价 ¥179</div>
       <p data-i18n="products.swift.desc">Ultra-smooth speed surface for lightning-fast flicks and tracking.</p>
       <ul class="specs">
         <li><span data-i18n="spec.size">Size</span><b>450 × 400 mm</b></li>
@@ -75,7 +124,7 @@
     <article class="card">
       <div class="tag" data-i18n="products.control.tag">CONTROL EDITION</div>
       <h3>GlideForge CONTROL</h3>
-      <div class="price">$24.99</div>
+      <div class="price">参考价 ¥179</div>
       <p data-i18n="products.control.desc">Textured control surface for pixel-precise aim and steady micro-adjustments.</p>
       <ul class="specs">
         <li><span data-i18n="spec.size2">Size</span><b>450 × 400 mm</b></li>
@@ -87,7 +136,7 @@
     <article class="card">
       <div class="tag" data-i18n="products.titan.tag">XXL DESK MAT</div>
       <h3>GlideForge TITAN</h3>
-      <div class="price">$39.99</div>
+      <div class="price">参考价 ¥289</div>
       <p data-i18n="products.titan.desc">A full-desk battlestation. Room for keyboard, mouse and more.</p>
       <ul class="specs">
         <li><span data-i18n="spec.size3">Size</span><b>900 × 400 mm</b></li>
@@ -179,47 +228,6 @@
   </div>
 </section>
 
-<section id="explore">
-  <h2 data-i18n="explore.title">More From the Forge</h2>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px;text-align:left">
-    <article class="card">
-      <div class="tag" data-i18n="explore.tech.tag">TECH LAB</div>
-      <h3 data-i18n="explore.tech.t">Gear Tech, No Marketing Fog</h3>
-      <p data-i18n="explore.tech.d">Polling rates, sensors, rapid triggers and pad science — explained the way we'd explain it across the counter in our own store.</p>
-      <p style="margin-top:16px"><a class="btn ghost" href="tech.html" data-i18n="explore.go1">Enter →</a></p>
-    </article>
-    <article class="card">
-      <div class="tag" data-i18n="explore.fun.tag">FUN ZONE</div>
-      <h3 data-i18n="explore.fun.t">The Reaction Challenge</h3>
-      <p data-i18n="explore.fun.d">Think your hands are fast? Wait for green, click, and get your rank — average human is ~250ms. Beat 180 and you're lightning.</p>
-      <p style="margin-top:16px"><a class="btn ghost" href="fun.html" data-i18n="explore.go2">Play →</a></p>
-    </article>
-    <article class="card">
-      <div class="tag" data-i18n="explore.finder.tag">PAD FINDER</div>
-      <h3 data-i18n="explore.finder.t">Three Questions, Your Pad</h3>
-      <p data-i18n="explore.finder.d">Your game, your sensitivity, your desk — answer three questions and get the pad that actually fits how you play.</p>
-      <p style="margin-top:16px"><a class="btn ghost" href="finder.html" data-i18n="explore.go3">Find My Pad →</a></p>
-    </article>
-    <article class="card">
-      <div class="tag" data-i18n="explore.edpi.tag">E-DPI TOOL</div>
-      <h3 data-i18n="explore.edpi.t">eDPI Calculator</h3>
-      <p data-i18n="explore.edpi.d">Convert your DPI and in-game sens into eDPI and cm/360, see how you stack up against the pro ranges.</p>
-      <p style="margin-top:16px"><a class="btn ghost" href="edpi.html" data-i18n="explore.go4">Calculate →</a></p>
-    </article>
-    <article class="card">
-      <div class="tag" data-i18n="explore.conv.tag">SENS CONVERTER</div>
-      <h3 data-i18n="explore.conv.t">Sensitivity Converter</h3>
-      <p data-i18n="explore.conv.d">Switching games? Convert your sensitivity between Valorant, CS2, Apex and Overwatch 2 at the same cm/360 — your aim feels identical.</p>
-      <p style="margin-top:16px"><a class="btn ghost" href="converter.html" data-i18n="explore.go5">Convert →</a></p>
-    </article>
-    <article class="card">
-      <div class="tag" data-i18n="explore.desk.tag">DESK CHECK</div>
-      <h3 data-i18n="explore.desk.t">Will It Fit Your Desk?</h3>
-      <p data-i18n="explore.desk.d">Enter your desk size and keyboard layout — see which pads fit, and whether your mouse has room for a full 360 at your sensitivity.</p>
-      <p style="margin-top:16px"><a class="btn ghost" href="deskfit.html" data-i18n="explore.go6">Check My Desk →</a></p>
-    </article>
-  </div>
-</section>
 
 <section id="contact">
   <h2 data-i18n="contact.title">Get in Touch</h2>
@@ -252,7 +260,7 @@
       </div>
     </div>
     <div class="frow">
-      <div class="ffield"><label data-i18n="form.qty">Estimated quantity</label><input id="fQty" placeholder="e.g. 500 pcs"></div>
+      <div class="ffield"><label data-i18n="form.qty">Estimated quantity</label><input id="fQty" placeholder="例如 500 张"></div>
       <div class="ffield"><label data-i18n="form.dest">Destination country</label><input id="fDest"></div>
     </div>
     <div class="ffield"><label data-i18n="form.msg">Message</label><textarea id="fMsg" rows="4"></textarea></div>
@@ -261,15 +269,15 @@
   </form>
   <div class="contact-row">
     <a class="btn primary" href="mailto:eewey777@gmail.com" data-i18n="contact.btn">Email Us</a>
-    <a class="btn ghost" href="https://www.tiktok.com/@user9306185237663" target="_blank" rel="noopener" data-i18n="contact.tiktok">Follow us on TikTok</a>
-    <a class="btn ghost" href="https://www.youtube.com/@Eewey777" target="_blank" rel="noopener" data-i18n="contact.youtube">Watch us on YouTube</a>
+    <a class="btn ghost" href="tel:18660270223" data-i18n="contact.phone">Call us: 18660270223</a>
+    
     <span class="email-addr">eewey777@gmail.com</span>
   </div>
 </section>
 
 <footer>
   <img data-logo alt="GlideForge">
-  <div class="social-row"><a href="https://www.tiktok.com/@user9306185237663" target="_blank" rel="noopener">TikTok</a><a href="https://www.youtube.com/@Eewey777" target="_blank" rel="noopener">YouTube</a></div>
+  <div class="social-row"><a href="mailto:eewey777@gmail.com">邮箱 eewey777@gmail.com</a><a href="tel:18660270223">电话 18660270223</a></div>
   <p>© 2026 GlideForge™. <span data-i18n="footer.rights">All rights reserved.</span></p>
 </footer>
 
