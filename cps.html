@@ -111,7 +111,7 @@ zh: {
 "r1":"🐢 还在热身——甩甩手再来","r2":"👍 刚好在平均线上","r3":"🔥 快手，比大多数玩家都快","r4":"⚡ 职业级手速","r5":"🚀 已经超出人类范畴了"
 }};
 let lang = "zh";
-try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+try { lang = localStorage.getItem("gf-lang-v2") || "zh"; } catch(e) {}
 const T = k => I18N[lang][k] || k;
 function apply(l){
   lang = l;
@@ -121,7 +121,7 @@ function apply(l){
   });
   document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
-  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+  try { localStorage.setItem("gf-lang-v2", l); } catch(e) {}
   reset();
 }
 document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));

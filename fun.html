@@ -112,7 +112,7 @@ zh: {
 "r1":"⚡ 电竞级手速","r2":"🔥 职业级反应","r3":"🎯 够锋利","r4":"👍 水平在线，还有上升空间","r5":"🐢 热身中……再来一局"
 }};
 let lang = "zh";
-try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+try { lang = localStorage.getItem("gf-lang-v2") || "zh"; } catch(e) {}
 const T = k => I18N[lang][k] || k;
 function apply(l){
   lang = l;
@@ -122,7 +122,7 @@ function apply(l){
   });
   document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
-  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+  try { localStorage.setItem("gf-lang-v2", l); } catch(e) {}
   reset(true);
 }
 document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));

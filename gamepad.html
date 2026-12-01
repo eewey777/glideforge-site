@@ -126,7 +126,7 @@ zh: {"nav.home":"首页","nav.tests":"测试中心","nav.tech":"科技小站","n
 "note":"说明：摇杆松手后圆点应该回到正中心附近；静止时数值长期偏出 0.15 以上，就是漂移的前兆。部分手柄的震动在浏览器里不可用，属正常。",
 "tie.t":"手柄验完了？键盘也顺手测了吧。","tie.a":"去测键盘 →","footer.rights":"保留所有权利。"}};
 let lang = "zh";
-try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+try { lang = localStorage.getItem("gf-lang-v2") || "zh"; } catch(e) {}
 const T = k => I18N[lang][k] || k;
 function apply(l){
   lang = l;
@@ -136,7 +136,7 @@ function apply(l){
   });
   document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
-  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+  try { localStorage.setItem("gf-lang-v2", l); } catch(e) {}
 }
 document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
 

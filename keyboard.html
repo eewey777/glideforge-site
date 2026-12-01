@@ -95,7 +95,7 @@ zh: {"nav.home":"首页","nav.tests":"测试中心","nav.tech":"科技小站","n
 "note":"说明：系统级快捷键（如 Alt+Tab、Win 键的部分功能）会被操作系统拦截，测不到属正常。最大同按数受键盘本身和 USB 协议限制，普通办公键盘常见上限是 6 键。",
 "tie.t":"键盘没问题？再看看鼠标跟不跟手。","tie.a":"去测鼠标 →","footer.rights":"保留所有权利。"}};
 let lang = "zh";
-try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+try { lang = localStorage.getItem("gf-lang-v2") || "zh"; } catch(e) {}
 function apply(l){
   lang = l;
   document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -104,7 +104,7 @@ function apply(l){
   });
   document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
-  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+  try { localStorage.setItem("gf-lang-v2", l); } catch(e) {}
 }
 document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
 

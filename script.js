@@ -123,11 +123,11 @@ function setLang(l){
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
   document.title = d["meta.title"];
   document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
-  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+  try { localStorage.setItem("gf-lang-v2", l); } catch(e) {}
 }
 (function(){
   let l = "zh";
-  try { l = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+  try { l = localStorage.getItem("gf-lang-v2") || "zh"; } catch(e) {}
   setLang(l);
   document.getElementById("langBtn").addEventListener("click", () => {
     setLang(document.documentElement.lang === "zh-CN" ? "en" : "zh");

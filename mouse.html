@@ -114,7 +114,7 @@ zh: {"nav.home":"首页","nav.tests":"测试中心","nav.tech":"科技小站","n
 "tie.t":"鼠标没问题？把手柄也插上测测。","tie.a":"去测手柄 →","footer.rights":"保留所有权利。",
 "v.low":"办公级回报率","v.mid":"1000Hz 级 · 电竞标准","v.high":"高回报率级 · 正在满速跑"}};
 let lang = "zh";
-try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+try { lang = localStorage.getItem("gf-lang-v2") || "zh"; } catch(e) {}
 const T = k => I18N[lang][k] || k;
 function apply(l){
   lang = l;
@@ -124,7 +124,7 @@ function apply(l){
   });
   document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
-  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+  try { localStorage.setItem("gf-lang-v2", l); } catch(e) {}
 }
 document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
 

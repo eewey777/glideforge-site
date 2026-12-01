@@ -167,7 +167,7 @@ zh: {
 "cta.btn":"看看这些科技背后的垫子","footer.rights":"保留所有权利。"
 }};
 let lang = "zh";
-try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+try { lang = localStorage.getItem("gf-lang-v2") || "zh"; } catch(e) {}
 function apply(l){
   lang = l;
   document.querySelectorAll("[data-i18n]").forEach(el => {
@@ -176,7 +176,7 @@ function apply(l){
   });
   document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
   document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
-  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+  try { localStorage.setItem("gf-lang-v2", l); } catch(e) {}
 }
 document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
 apply(lang);
