@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>手柄测试 | GlideForge 疾锻</title>
+<meta name="description" content="在线手柄测试：按键逐个验证、摇杆轨迹与漂移检测、扳机行程、震动测试，Xbox / PS / 国产手柄都适用。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+:root{--bg:#ffffff;--bg2:#f4f7fb;--card:#ffffff;--blue:#2f7df6;--blue2:#1e5fd0;--text:#182233;--muted:#5d6d84;--line:#dde5f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand img{height:38px;border-radius:6px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--muted);text-decoration:none;font-size:15px}
+.links a:hover,.links a.on{color:var(--blue)}
+.lang-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+.hero{padding:150px 24px 16px;text-align:center;max-width:960px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5.5vw,52px);font-weight:900;letter-spacing:.5px;margin-bottom:14px}
+.hero p{color:var(--muted);font-size:17px}
+.wrap{max-width:960px;margin:0 auto;padding:16px 20px 30px}
+#status{border:1px solid var(--line);border-radius:14px;background:var(--bg2);padding:20px;text-align:center;font-size:17px;font-weight:700}
+#status small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:4px;word-break:break-all}
+.panel{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+.box{border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px}
+.box h3{font-size:16px;margin-bottom:12px;text-align:center}
+.sticks{display:flex;gap:16px;justify-content:center}
+.stick{text-align:center}
+.stick canvas{background:var(--bg2);border:1px solid var(--line);border-radius:50%}
+.stick span{display:block;color:var(--muted);font-size:13px;margin-top:6px}
+.trig{margin-bottom:14px}
+.trig label{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:5px}
+.trig .bar{height:12px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.trig .bar i{display:block;height:100%;background:var(--blue);width:0%}
+.btns{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gbtn{border:1px solid var(--line);border-radius:10px;background:var(--bg2);padding:10px 4px;text-align:center;font-size:14px;font-weight:700;color:var(--muted)}
+.gbtn.hit{background:#dbeafe;color:var(--blue2);border-color:#bcd6fd}
+.gbtn.down{background:var(--blue);color:#fff;border-color:var(--blue)}
+#drift{text-align:center;font-size:15px;margin-top:18px;min-height:26px;font-weight:700}
+.row-btn{text-align:center;margin-top:14px}
+.vbtn{background:var(--blue);border:1px solid var(--blue);color:#fff;border-radius:8px;padding:10px 26px;font-size:15px;font-weight:700;cursor:pointer}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
+.tie{text-align:center;padding:22px 24px 70px;color:var(--muted);font-size:15px}
+.tie a{color:var(--blue);font-weight:700;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:34px 24px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:720px){.panel{grid-template-columns:1fr}}
+@media(max-width:640px){.links{display:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="GlideForge logo"><span>GlideForge</span></a>
+  <div class="links">
+    <a href="index.html" data-i18n="nav.home">首页</a>
+    <a href="index.html#tests" class="on" data-i18n="nav.tests">测试中心</a>
+    <a href="tech.html" data-i18n="nav.tech">科技小站</a>
+    <a href="fun.html" data-i18n="nav.fun">娱乐专区</a>
+    <a href="finder.html" data-i18n="nav.finder">选垫器</a>
+    <a href="index.html#contact" data-i18n="nav.contact">联系我们</a>
+  </div>
+  <button class="lang-btn" id="langBtn">EN</button>
+</nav>
+
+<header class="hero">
+  <h1 data-i18n="hero.h1">手柄测试</h1>
+  <p data-i18n="hero.sub">插上手柄、按任意键唤醒它：每个按键逐个验、摇杆看轨迹查漂移、扳机看行程，还能测震动。Xbox、PS 和国产手柄都适用。</p>
+</header>
+
+<main class="wrap">
+  <div id="status"><span data-i18n="status.wait">未检测到手柄——插上后按任意键唤醒</span><small id="padId"></small></div>
+
+  <div class="panel">
+    <div class="box">
+      <h3 data-i18n="sticks.t">摇杆（轨迹 + 回中）</h3>
+      <div class="sticks">
+        <div class="stick"><canvas id="stickL" width="150" height="150"></canvas><span data-i18n="sticks.l">左摇杆</span></div>
+        <div class="stick"><canvas id="stickR" width="150" height="150"></canvas><span data-i18n="sticks.r">右摇杆</span></div>
+      </div>
+      <div id="drift"></div>
+    </div>
+    <div class="box">
+      <h3 data-i18n="trig.t">扳机行程</h3>
+      <div class="trig"><label><span>LT</span><span id="ltVal">0%</span></label><div class="bar"><i id="ltBar"></i></div></div>
+      <div class="trig"><label><span>RT</span><span id="rtVal">0%</span></label><div class="bar"><i id="rtBar"></i></div></div>
+      <h3 data-i18n="vib.t" style="margin-top:20px">震动测试</h3>
+      <div class="row-btn"><button class="vbtn" id="vibBtn" data-i18n="vib.btn">震一下（1 秒）</button></div>
+      <p class="note" id="vibNote"></p>
+    </div>
+  </div>
+
+  <div class="box" style="margin-top:20px">
+    <h3 data-i18n="btns.t">按键（按过的会变蓝）</h3>
+    <div class="btns" id="btnGrid"></div>
+  </div>
+
+  <p class="note" data-i18n="note">说明：摇杆松手后圆点应该回到正中心附近；静止时数值长期偏出 0.15 以上，就是漂移的前兆。部分手柄的震动在浏览器里不可用，属正常。</p>
+</main>
+
+<p class="tie"><span data-i18n="tie.t">手柄验完了？键盘也顺手测了吧。</span> <a href="keyboard.html" data-i18n="tie.a">去测键盘 →</a></p>
+
+<footer>
+  <p>© 2026 GlideForge™. <span data-i18n="footer.rights">保留所有权利。</span> · <a href="index.html">gfpad.com</a></p>
+</footer>
+
+<script>
+const I18N = {
+en: {"nav.home":"Home","nav.tests":"Test Center","nav.tech":"Tech Lab","nav.fun":"Fun Zone","nav.finder":"Pad Finder","nav.contact":"Contact",
+"hero.h1":"Gamepad Test","hero.sub":"Plug in your controller and press any button to wake it: verify every button, trace the sticks, check for drift, watch trigger travel, and test rumble. Xbox, PlayStation and third-party pads all work.",
+"status.wait":"No gamepad detected — plug in and press any button","status.ok":"Connected",
+"sticks.t":"Sticks (trail + centering)","sticks.l":"Left stick","sticks.r":"Right stick",
+"trig.t":"Trigger travel","vib.t":"Rumble test","vib.btn":"Rumble (1s)","vib.no":"This controller/browser doesn't expose rumble here — that's normal.",
+"btns.t":"Buttons (tested ones turn blue)",
+"drift.ok":"Sticks centered — no drift detected","drift.warn":"Stick offset at rest is high — possible drift",
+"note":"Note: with hands off, each stick dot should sit near dead center. A resting offset beyond 0.15 is an early sign of drift. Rumble isn't available for every controller in a browser — also normal.",
+"tie.t":"Controller verified? Give the keyboard the same treatment.","tie.a":"Test your keyboard →","footer.rights":"All rights reserved."},
+zh: {"nav.home":"首页","nav.tests":"测试中心","nav.tech":"科技小站","nav.fun":"娱乐专区","nav.finder":"选垫器","nav.contact":"联系我们",
+"hero.h1":"手柄测试","hero.sub":"插上手柄、按任意键唤醒它：每个按键逐个验、摇杆看轨迹查漂移、扳机看行程，还能测震动。Xbox、PS 和国产手柄都适用。",
+"status.wait":"未检测到手柄——插上后按任意键唤醒","status.ok":"已连接",
+"sticks.t":"摇杆（轨迹 + 回中）","sticks.l":"左摇杆","sticks.r":"右摇杆",
+"trig.t":"扳机行程","vib.t":"震动测试","vib.btn":"震一下（1 秒）","vib.no":"这个手柄/浏览器在这里用不了震动，属正常。",
+"btns.t":"按键（按过的会变蓝）",
+"drift.ok":"摇杆回中正常，未发现漂移","drift.warn":"摇杆静止偏移偏大，可能有漂移",
+"note":"说明：摇杆松手后圆点应该回到正中心附近；静止时数值长期偏出 0.15 以上，就是漂移的前兆。部分手柄的震动在浏览器里不可用，属正常。",
+"tie.t":"手柄验完了？键盘也顺手测了吧。","tie.a":"去测键盘 →","footer.rights":"保留所有权利。"}};
+let lang = "zh";
+try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+const T = k => I18N[lang][k] || k;
+function apply(l){
+  lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[l][k]) el.innerHTML = I18N[l][k];
+  });
+  document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
+  document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+}
+document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
+
+// ---------- Buttons ----------
+const BTNS = [[0,"A"],[1,"B"],[2,"X"],[3,"Y"],[4,"LB"],[5,"RB"],[8,"Back"],[9,"Start"],[10,"L3"],[11,"R3"],[12,"↑"],[13,"↓"],[14,"←"],[15,"→"],[16,"Home"]];
+const grid = document.getElementById("btnGrid");
+const btnEls = {};
+BTNS.forEach(([i, label]) => {
+  const d = document.createElement("div");
+  d.className = "gbtn"; d.textContent = label;
+  btnEls[i] = d; grid.appendChild(d);
+});
+
+// ---------- Sticks ----------
+function drawStick(cv, x, y){
+  const c = cv.getContext("2d");
+  const W = cv.width, H = cv.height, cx = W/2, cy = H/2, R = W/2 - 8;
+  c.clearRect(0, 0, W, H);
+  c.strokeStyle = "#dde5f0"; c.lineWidth = 1;
+  c.beginPath(); c.moveTo(cx, 6); c.lineTo(cx, H-6); c.moveTo(6, cy); c.lineTo(W-6, cy); c.stroke();
+  c.strokeStyle = "#bcd6fd";
+  c.beginPath(); c.arc(cx, cy, R*0.15, 0, Math.PI*2); c.stroke();
+  c.fillStyle = "#2f7df6";
+  c.beginPath(); c.arc(cx + x*R, cy + y*R, 7, 0, Math.PI*2); c.fill();
+}
+drawStick(document.getElementById("stickL"), 0, 0);
+drawStick(document.getElementById("stickR"), 0, 0);
+
+// ---------- Main loop ----------
+let padIndex = null;
+window.addEventListener("gamepadconnected", (e) => {
+  padIndex = e.gamepad.index;
+  document.getElementById("status").firstElementChild.textContent = T("status.ok");
+  document.getElementById("padId").textContent = e.gamepad.id;
+});
+window.addEventListener("gamepaddisconnected", () => {
+  padIndex = null;
+  document.getElementById("status").firstElementChild.textContent = T("status.wait");
+  document.getElementById("padId").textContent = "";
+});
+function loop(){
+  requestAnimationFrame(loop);
+  if (padIndex === null) {
+    const pads = navigator.getGamepads ? navigator.getGamepads() : [];
+    for (const p of pads) if (p) { padIndex = p.index; break; }
+    if (padIndex === null) return;
+  }
+  const gp = navigator.getGamepads()[padIndex];
+  if (!gp) { padIndex = null; return; }
+  gp.buttons.forEach((b, i) => {
+    const el = btnEls[i];
+    if (!el) return;
+    if (b.pressed) el.classList.add("down", "hit");
+    else el.classList.remove("down");
+  });
+  const lt = gp.buttons[6] ? gp.buttons[6].value : 0;
+  const rt = gp.buttons[7] ? gp.buttons[7].value : 0;
+  document.getElementById("ltBar").style.width = (lt*100) + "%";
+  document.getElementById("rtBar").style.width = (rt*100) + "%";
+  document.getElementById("ltVal").textContent = Math.round(lt*100) + "%";
+  document.getElementById("rtVal").textContent = Math.round(rt*100) + "%";
+  const ax = gp.axes;
+  drawStick(document.getElementById("stickL"), ax[0] || 0, ax[1] || 0);
+  drawStick(document.getElementById("stickR"), ax[2] || 0, ax[3] || 0);
+  const restMax = Math.max(Math.abs(ax[0]||0), Math.abs(ax[1]||0), Math.abs(ax[2]||0), Math.abs(ax[3]||0));
+  const anyStickInput = restMax > 0.3;
+  const driftEl = document.getElementById("drift");
+  if (!anyStickInput) {
+    if (restMax > 0.15) { driftEl.textContent = "⚠️ " + T("drift.warn"); driftEl.style.color = "#d64545"; }
+    else { driftEl.textContent = "✅ " + T("drift.ok"); driftEl.style.color = "#12a150"; }
+  } else driftEl.textContent = "";
+}
+requestAnimationFrame(loop);
+
+// ---------- Rumble ----------
+document.getElementById("vibBtn").addEventListener("click", async () => {
+  const note = document.getElementById("vibNote");
+  if (padIndex === null) { note.textContent = T("status.wait"); return; }
+  const gp = navigator.getGamepads()[padIndex];
+  if (gp && gp.vibrationActuator && gp.vibrationActuator.playEffect) {
+    try {
+      await gp.vibrationActuator.playEffect("dual-rumble", { duration: 1000, strongMagnitude: 1.0, weakMagnitude: 1.0 });
+      note.textContent = "";
+    } catch(e) { note.textContent = T("vib.no"); }
+  } else note.textContent = T("vib.no");
+});
+apply(lang);
+</script>
+</body>
+</html>

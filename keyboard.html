@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>键盘测试 | GlideForge 疾锻</title>
+<meta name="description" content="在线键盘测试：按键可视化、多键同按（防鬼键/NKRO）检测、已测按键进度，看看你的键盘有没有坏键。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+:root{--bg:#ffffff;--bg2:#f4f7fb;--card:#ffffff;--blue:#2f7df6;--blue2:#1e5fd0;--text:#182233;--muted:#5d6d84;--line:#dde5f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand img{height:38px;border-radius:6px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--muted);text-decoration:none;font-size:15px}
+.links a:hover,.links a.on{color:var(--blue)}
+.lang-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+.hero{padding:150px 24px 16px;text-align:center;max-width:960px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5.5vw,52px);font-weight:900;letter-spacing:.5px;margin-bottom:14px}
+.hero p{color:var(--muted);font-size:17px}
+.wrap{max-width:1060px;margin:0 auto;padding:16px 20px 30px}
+.kb{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:16px;overflow-x:auto}
+.krow{display:flex;gap:5px;margin-bottom:5px;min-width:880px}
+.key{flex:1 1 0;min-width:0;height:46px;border:1px solid var(--line);border-radius:8px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--muted);transition:background .08s,color .08s;white-space:nowrap;overflow:hidden}
+.key.w15{flex-grow:1.5}.key.w2{flex-grow:2}.key.w225{flex-grow:2.25}.key.w275{flex-grow:2.75}.key.w625{flex-grow:6.25}
+.key.hit{background:#dbeafe;color:var(--blue2);border-color:#bcd6fd}
+.key.down{background:var(--blue);color:#fff;border-color:var(--blue);transform:translateY(1px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:20px}
+.stats div{background:var(--bg2);padding:18px 8px;text-align:center}
+.stats strong{display:block;font-size:24px;color:var(--blue)}
+.stats span{color:var(--muted);font-size:13px}
+.bar{height:10px;background:var(--bg2);border:1px solid var(--line);border-radius:99px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);width:0%}
+.row-btn{text-align:center;margin-top:18px}
+.rbtn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:8px 22px;font-size:15px;cursor:pointer}
+.rbtn:hover{border-color:var(--blue);color:var(--blue)}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
+.tie{text-align:center;padding:22px 24px 70px;color:var(--muted);font-size:15px}
+.tie a{color:var(--blue);font-weight:700;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:34px 24px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:640px){.links{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="GlideForge logo"><span>GlideForge</span></a>
+  <div class="links">
+    <a href="index.html" data-i18n="nav.home">首页</a>
+    <a href="index.html#tests" class="on" data-i18n="nav.tests">测试中心</a>
+    <a href="tech.html" data-i18n="nav.tech">科技小站</a>
+    <a href="fun.html" data-i18n="nav.fun">娱乐专区</a>
+    <a href="finder.html" data-i18n="nav.finder">选垫器</a>
+    <a href="index.html#contact" data-i18n="nav.contact">联系我们</a>
+  </div>
+  <button class="lang-btn" id="langBtn">EN</button>
+</nav>
+
+<header class="hero">
+  <h1 data-i18n="hero.h1">键盘测试</h1>
+  <p data-i18n="hero.sub">把每个键都按一遍：按过的键会变蓝，看看有没有坏键；再同时按住一堆键，测测你的键盘防鬼键（NKRO）到底行不行。</p>
+</header>
+
+<main class="wrap">
+  <div class="kb" id="kb"></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div class="stats">
+    <div><strong id="stNow">0</strong><span data-i18n="st.now">当前同按</span></div>
+    <div><strong id="stMax">0</strong><span data-i18n="st.max">最大同按</span></div>
+    <div><strong id="stTested">0 / 0</strong><span data-i18n="st.tested">已测按键</span></div>
+    <div><strong id="stLast">—</strong><span data-i18n="st.last">最近按键</span></div>
+  </div>
+  <div class="row-btn"><button class="rbtn" id="resetBtn" data-i18n="reset">重置</button></div>
+  <p class="note" data-i18n="note">说明：系统级快捷键（如 Alt+Tab、Win 键的部分功能）会被操作系统拦截，测不到属正常。最大同按数受键盘本身和 USB 协议限制，普通办公键盘常见上限是 6 键。</p>
+</main>
+
+<p class="tie"><span data-i18n="tie.t">键盘没问题？再看看鼠标跟不跟手。</span> <a href="mouse.html" data-i18n="tie.a">去测鼠标 →</a></p>
+
+<footer>
+  <p>© 2026 GlideForge™. <span data-i18n="footer.rights">保留所有权利。</span> · <a href="index.html">gfpad.com</a></p>
+</footer>
+
+<script>
+const I18N = {
+en: {"nav.home":"Home","nav.tests":"Test Center","nav.tech":"Tech Lab","nav.fun":"Fun Zone","nav.finder":"Pad Finder","nav.contact":"Contact",
+"hero.h1":"Keyboard Test","hero.sub":"Press every key once — tested keys turn blue, so dead keys can't hide. Then hold a fistful of keys at once to check anti-ghosting (NKRO).",
+"st.now":"Pressed now","st.max":"Max simultaneous","st.tested":"Keys tested","st.last":"Last key","reset":"Reset",
+"note":"Note: OS-level shortcuts (Alt+Tab, some Win-key combos) are intercepted by your system and can't be captured — that's normal. Max simultaneous keys depends on the keyboard and USB; many office keyboards cap at 6.",
+"tie.t":"Keyboard all good? Check whether your mouse keeps up.","tie.a":"Test your mouse →","footer.rights":"All rights reserved."},
+zh: {"nav.home":"首页","nav.tests":"测试中心","nav.tech":"科技小站","nav.fun":"娱乐专区","nav.finder":"选垫器","nav.contact":"联系我们",
+"hero.h1":"键盘测试","hero.sub":"把每个键都按一遍：按过的键会变蓝，看看有没有坏键；再同时按住一堆键，测测你的键盘防鬼键（NKRO）到底行不行。",
+"st.now":"当前同按","st.max":"最大同按","st.tested":"已测按键","st.last":"最近按键","reset":"重置",
+"note":"说明：系统级快捷键（如 Alt+Tab、Win 键的部分功能）会被操作系统拦截，测不到属正常。最大同按数受键盘本身和 USB 协议限制，普通办公键盘常见上限是 6 键。",
+"tie.t":"键盘没问题？再看看鼠标跟不跟手。","tie.a":"去测鼠标 →","footer.rights":"保留所有权利。"}};
+let lang = "zh";
+try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+function apply(l){
+  lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[l][k]) el.innerHTML = I18N[l][k];
+  });
+  document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
+  document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+}
+document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
+
+// ---------- Keyboard layout & test ----------
+const ROWS = [
+  [["Escape","Esc"],["F1","F1"],["F2","F2"],["F3","F3"],["F4","F4"],["F5","F5"],["F6","F6"],["F7","F7"],["F8","F8"],["F9","F9"],["F10","F10"],["F11","F11"],["F12","F12"]],
+  [["Backquote","`"],["Digit1","1"],["Digit2","2"],["Digit3","3"],["Digit4","4"],["Digit5","5"],["Digit6","6"],["Digit7","7"],["Digit8","8"],["Digit9","9"],["Digit0","0"],["Minus","-"],["Equal","="],["Backspace","⌫","w2"]],
+  [["Tab","Tab","w15"],["KeyQ","Q"],["KeyW","W"],["KeyE","E"],["KeyR","R"],["KeyT","T"],["KeyY","Y"],["KeyU","U"],["KeyI","I"],["KeyO","O"],["KeyP","P"],["BracketLeft","["],["BracketRight","]"],["Backslash","\\","w15"]],
+  [["CapsLock","Caps","w175"],["KeyA","A"],["KeyS","S"],["KeyD","D"],["KeyF","F"],["KeyG","G"],["KeyH","H"],["KeyJ","J"],["KeyK","K"],["KeyL","L"],["Semicolon",";"],["Quote","'"],["Enter","Enter","w225"]],
+  [["ShiftLeft","Shift","w225"],["KeyZ","Z"],["KeyX","X"],["KeyC","C"],["KeyV","V"],["KeyB","B"],["KeyN","N"],["KeyM","M"],["Comma",","],["Period","."],["Slash","/"],["ShiftRight","Shift","w275"]],
+  [["ControlLeft","Ctrl","w15"],["MetaLeft","Win","w15"],["AltLeft","Alt","w15"],["Space","Space","w625"],["AltRight","Alt","w15"],["MetaRight","Win","w15"],["ContextMenu","Menu","w15"],["ControlRight","Ctrl","w15"]],
+  [["PrintScreen","PrtSc"],["ScrollLock","ScrLk"],["Pause","Pause"],["Insert","Ins"],["Home","Home"],["PageUp","PgUp"],["Delete","Del"],["End","End"],["PageDown","PgDn"],["ArrowUp","↑"],["ArrowLeft","←"],["ArrowDown","↓"],["ArrowRight","→"]]
+];
+const kb = document.getElementById("kb");
+const keyEls = {};
+let total = 0;
+ROWS.forEach(row => {
+  const r = document.createElement("div"); r.className = "krow";
+  row.forEach(([code, label, w]) => {
+    const d = document.createElement("div");
+    d.className = "key" + (w ? " " + w : "") + (w === "w175" ? " w15" : "");
+    if (w === "w175") d.style.flexGrow = "1.75";
+    d.textContent = label;
+    keyEls[code] = d; total++;
+    r.appendChild(d);
+  });
+  kb.appendChild(r);
+});
+document.getElementById("stTested").textContent = "0 / " + total;
+const pressed = new Set();
+const tested = new Set();
+let maxSim = 0;
+function refresh(){
+  document.getElementById("stNow").textContent = pressed.size;
+  document.getElementById("stMax").textContent = maxSim;
+  document.getElementById("stTested").textContent = tested.size + " / " + total;
+  document.getElementById("prog").style.width = (tested.size / total * 100) + "%";
+}
+window.addEventListener("keydown", (e) => {
+  const el = keyEls[e.code];
+  if (el) {
+    e.preventDefault();
+    el.classList.add("down", "hit");
+    pressed.add(e.code); tested.add(e.code);
+    if (pressed.size > maxSim) maxSim = pressed.size;
+    document.getElementById("stLast").textContent = e.code;
+    refresh();
+  }
+});
+window.addEventListener("keyup", (e) => {
+  const el = keyEls[e.code];
+  if (el) { el.classList.remove("down"); pressed.delete(e.code); refresh(); }
+});
+window.addEventListener("blur", () => {
+  pressed.clear();
+  Object.values(keyEls).forEach(el => el.classList.remove("down"));
+  refresh();
+});
+document.getElementById("resetBtn").addEventListener("click", () => {
+  tested.clear(); pressed.clear(); maxSim = 0;
+  Object.values(keyEls).forEach(el => el.classList.remove("down", "hit"));
+  document.getElementById("stLast").textContent = "—";
+  refresh();
+});
+apply(lang);
+refresh();
+</script>
+</body>
+</html>

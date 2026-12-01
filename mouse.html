@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>鼠标测试 | GlideForge 疾锻</title>
+<meta name="description" content="在线鼠标测试：回报率（Hz）实测、左右键点击计数、双击故障检测，看看你的鼠标还跟不跟手。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<style>
+:root{--bg:#ffffff;--bg2:#f4f7fb;--card:#ffffff;--blue:#2f7df6;--blue2:#1e5fd0;--text:#182233;--muted:#5d6d84;--line:#dde5f0}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:18px;padding:14px 28px;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);font-weight:800;font-size:20px;letter-spacing:.5px}
+.brand img{height:38px;border-radius:6px}
+.links{display:flex;gap:24px;margin-left:auto}
+.links a{color:var(--muted);text-decoration:none;font-size:15px}
+.links a:hover,.links a.on{color:var(--blue)}
+.lang-btn{background:none;border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 12px;font-size:14px;cursor:pointer}
+.hero{padding:150px 24px 16px;text-align:center;max-width:960px;margin:0 auto}
+.hero h1{font-size:clamp(32px,5.5vw,52px);font-weight:900;letter-spacing:.5px;margin-bottom:14px}
+.hero p{color:var(--muted);font-size:17px}
+.wrap{max-width:960px;margin:0 auto;padding:16px 20px 30px}
+h2.sec{font-size:24px;font-weight:900;margin:26px 0 6px}
+p.desc{color:var(--muted);font-size:15px;margin-bottom:14px}
+#pad{border:1px solid var(--line);border-radius:16px;background:var(--bg2);min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:crosshair;user-select:none;-webkit-user-select:none;touch-action:none;text-align:center;padding:20px}
+#pad .hz{font-size:64px;font-weight:900;color:var(--blue);line-height:1.1}
+#pad .unit{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:18px}
+.stats div{background:var(--bg2);padding:18px 8px;text-align:center}
+.stats strong{display:block;font-size:24px;color:var(--blue)}
+.stats span{color:var(--muted);font-size:13px}
+.stats strong.warn{color:#d64545}
+#clickPad{border:1px solid var(--line);border-radius:16px;background:var(--bg2);min-height:150px;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;text-align:center;padding:20px;color:var(--muted);font-size:16px}
+.note{text-align:center;color:var(--muted);font-size:14px;margin-top:16px}
+.tie{text-align:center;padding:22px 24px 70px;color:var(--muted);font-size:15px}
+.tie a{color:var(--blue);font-weight:700;text-decoration:none}
+footer{border-top:1px solid var(--line);padding:34px 24px;text-align:center;color:var(--muted);font-size:14px}
+footer a{color:var(--muted)}
+@media(max-width:640px){.links{display:none}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html"><img src="assets/logo.jpg" alt="GlideForge logo"><span>GlideForge</span></a>
+  <div class="links">
+    <a href="index.html" data-i18n="nav.home">首页</a>
+    <a href="index.html#tests" class="on" data-i18n="nav.tests">测试中心</a>
+    <a href="tech.html" data-i18n="nav.tech">科技小站</a>
+    <a href="fun.html" data-i18n="nav.fun">娱乐专区</a>
+    <a href="finder.html" data-i18n="nav.finder">选垫器</a>
+    <a href="index.html#contact" data-i18n="nav.contact">联系我们</a>
+  </div>
+  <button class="lang-btn" id="langBtn">EN</button>
+</nav>
+
+<header class="hero">
+  <h1 data-i18n="hero.h1">鼠标测试</h1>
+  <p data-i18n="hero.sub">两件事：你的鼠标回报率到底有多少 Hz？按键有没有双击故障？在下面两个区域里动一动、点一点就知道。</p>
+</header>
+
+<main class="wrap">
+  <h2 class="sec" data-i18n="poll.t">回报率测试</h2>
+  <p class="desc" data-i18n="poll.d">在框里持续画圈移动鼠标，别停。数字稳定下来就是你鼠标当前的回报率。</p>
+  <div id="pad">
+    <div class="hz" id="hzNow">0</div>
+    <div class="unit">Hz</div>
+  </div>
+  <div class="stats">
+    <div><strong id="stPeak">0</strong><span data-i18n="st.peak">峰值 Hz</span></div>
+    <div><strong id="stAvg">0</strong><span data-i18n="st.avg">平均 Hz</span></div>
+    <div><strong id="stEvents">0</strong><span data-i18n="st.events">采样事件</span></div>
+    <div><strong id="stVerdict">—</strong><span data-i18n="st.verdict">判断</span></div>
+  </div>
+
+  <h2 class="sec" data-i18n="click.t">点击与双击故障测试</h2>
+  <p class="desc" data-i18n="click.d">在框里正常点左键：如果你只点了一下、间隔却短得离谱（70 毫秒内连跳两下），多半是微动老化出双击故障了。</p>
+  <div id="clickPad" data-i18n="click.hint">在这里点鼠标（左 / 中 / 右键都算）</div>
+  <div class="stats">
+    <div><strong id="stL">0</strong><span data-i18n="st.left">左键</span></div>
+    <div><strong id="stM">0</strong><span data-i18n="st.mid">中键</span></div>
+    <div><strong id="stR">0</strong><span data-i18n="st.right">右键</span></div>
+    <div><strong id="stDbl">0</strong><span data-i18n="st.dbl">疑似双击</span></div>
+  </div>
+  <p class="note" data-i18n="note">说明：浏览器测回报率会受显示器刷新率和系统调度影响，是近似值；无线鼠标在 2.4G 模式下测才准，蓝牙模式一般只有 125Hz。游戏里最准，但这个数足够判断鼠标有没有跑满。</p>
+</main>
+
+<p class="tie"><span data-i18n="tie.t">鼠标没问题？把手柄也插上测测。</span> <a href="gamepad.html" data-i18n="tie.a">去测手柄 →</a></p>
+
+<footer>
+  <p>© 2026 GlideForge™. <span data-i18n="footer.rights">保留所有权利。</span> · <a href="index.html">gfpad.com</a></p>
+</footer>
+
+<script>
+const I18N = {
+en: {"nav.home":"Home","nav.tests":"Test Center","nav.tech":"Tech Lab","nav.fun":"Fun Zone","nav.finder":"Pad Finder","nav.contact":"Contact",
+"hero.h1":"Mouse Test","hero.sub":"Two things: what polling rate is your mouse really running at, and are your switches double-clicking? Move and click in the two areas below.",
+"poll.t":"Polling Rate Test","poll.d":"Keep circling your mouse inside the box without stopping. When the number settles, that's your current polling rate.",
+"st.peak":"Peak Hz","st.avg":"Average Hz","st.events":"Events sampled","st.verdict":"Verdict",
+"click.t":"Click & Double-Click Fault Test","click.d":"Click the left button normally in the box. If one physical click registers two hits within 70ms, your switch is likely wearing out.",
+"click.hint":"Click here (left / middle / right all count)",
+"st.left":"Left","st.mid":"Middle","st.right":"Right","st.dbl":"Suspect doubles",
+"note":"Note: browser polling measurements are approximate — display refresh and OS scheduling get in the way. Test wireless mice over 2.4G; Bluetooth usually caps at 125Hz. In-game tools are the gold standard, but this is plenty to tell whether your mouse is running at full rate.",
+"tie.t":"Mouse all good? Plug in a controller and test that too.","tie.a":"Test your gamepad →","footer.rights":"All rights reserved.",
+"v.low":"Office-grade rate","v.mid":"1000Hz class — gaming standard","v.high":"High-rate class — running full speed"},
+zh: {"nav.home":"首页","nav.tests":"测试中心","nav.tech":"科技小站","nav.fun":"娱乐专区","nav.finder":"选垫器","nav.contact":"联系我们",
+"hero.h1":"鼠标测试","hero.sub":"两件事：你的鼠标回报率到底有多少 Hz？按键有没有双击故障？在下面两个区域里动一动、点一点就知道。",
+"poll.t":"回报率测试","poll.d":"在框里持续画圈移动鼠标，别停。数字稳定下来就是你鼠标当前的回报率。",
+"st.peak":"峰值 Hz","st.avg":"平均 Hz","st.events":"采样事件","st.verdict":"判断",
+"click.t":"点击与双击故障测试","click.d":"在框里正常点左键：如果你只点了一下、间隔却短得离谱（70 毫秒内连跳两下），多半是微动老化出双击故障了。",
+"click.hint":"在这里点鼠标（左 / 中 / 右键都算）",
+"st.left":"左键","st.mid":"中键","st.right":"右键","st.dbl":"疑似双击",
+"note":"说明：浏览器测回报率会受显示器刷新率和系统调度影响，是近似值；无线鼠标在 2.4G 模式下测才准，蓝牙模式一般只有 125Hz。游戏里最准，但这个数足够判断鼠标有没有跑满。",
+"tie.t":"鼠标没问题？把手柄也插上测测。","tie.a":"去测手柄 →","footer.rights":"保留所有权利。",
+"v.low":"办公级回报率","v.mid":"1000Hz 级 · 电竞标准","v.high":"高回报率级 · 正在满速跑"}};
+let lang = "zh";
+try { lang = localStorage.getItem("gf-lang") || "zh"; } catch(e) {}
+const T = k => I18N[lang][k] || k;
+function apply(l){
+  lang = l;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[l][k]) el.innerHTML = I18N[l][k];
+  });
+  document.getElementById("langBtn").textContent = l === "zh" ? "EN" : "中文";
+  document.documentElement.lang = l === "zh" ? "zh-CN" : "en";
+  try { localStorage.setItem("gf-lang", l); } catch(e) {}
+}
+document.getElementById("langBtn").addEventListener("click", () => apply(lang === "zh" ? "en" : "zh"));
+
+// ---------- Polling rate ----------
+const pad = document.getElementById("pad");
+let stamps = [];
+let peak = 0, sumRates = 0, rateSamples = 0;
+pad.addEventListener("pointermove", (e) => {
+  const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e];
+  evs.forEach(ev => stamps.push(ev.timeStamp || performance.now()));
+});
+setInterval(() => {
+  const now = performance.now();
+  stamps = stamps.filter(t => now - t <= 1000);
+  const hz = stamps.length;
+  document.getElementById("hzNow").textContent = hz;
+  document.getElementById("stEvents").textContent = hz;
+  if (hz > 10) {
+    if (hz > peak) peak = hz;
+    sumRates += hz; rateSamples++;
+    document.getElementById("stPeak").textContent = peak;
+    document.getElementById("stAvg").textContent = Math.round(sumRates / rateSamples);
+    const v = document.getElementById("stVerdict");
+    v.textContent = hz < 400 ? T("v.low") : (hz <= 1400 ? T("v.mid") : T("v.high"));
+    v.style.fontSize = "15px";
+  }
+}, 250);
+
+// ---------- Click test ----------
+const counts = [0, 0, 0];
+let lastLeftAt = 0, doubles = 0;
+const clickPad = document.getElementById("clickPad");
+clickPad.addEventListener("contextmenu", (e) => e.preventDefault());
+clickPad.addEventListener("mousedown", (e) => {
+  counts[e.button] = (counts[e.button] || 0) + 1;
+  if (e.button === 0) {
+    const now = performance.now();
+    if (lastLeftAt && now - lastLeftAt <= 70) {
+      doubles++;
+      const d = document.getElementById("stDbl");
+      d.textContent = doubles; d.classList.add("warn");
+    }
+    lastLeftAt = now;
+  }
+  document.getElementById("stL").textContent = counts[0];
+  document.getElementById("stM").textContent = counts[1];
+  document.getElementById("stR").textContent = counts[2];
+});
+apply(lang);
+</script>
+</body>
+</html>
