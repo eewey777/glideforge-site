@@ -133,6 +133,12 @@ footer a{color:var(--muted)}
       <p data-i18n="c11.p1">A traditional stick reads position with a carbon-film potentiometer: a metal wiper slides along a carbon track, and the resistance tells the controller where the stick is. The flaw is built in — contact means wear. Once the carbon film wears even a little, the center voltage shifts, and your character starts walking on its own while the stick sits dead center. That is drift.</p>
       <p data-i18n="c11.p2">Hall-effect sticks change the method: a small magnet sits under the stick, and a Hall sensor measures the magnetic field to read position — nothing touches anything along the way. No friction, no wear, so the main cause of drift is gone. Honestly, they are not indestructible: a misaligned magnet or bad calibration can still throw the center off. But "drifts by itself after months of use" is basically over.</p>
     </article>
+    <article class="card">
+      <div class="tag" data-i18n="c12.tag">REFRESH &amp; POLLING</div>
+      <h2 data-i18n="c12.t">Match Your Monitor to Your Mouse: Don't Waste 8000Hz</h2>
+      <p data-i18n="c12.p1">Do the math first: a 60Hz screen draws one frame every 16.7ms, 144Hz every 6.9ms, 240Hz every 4.2ms. On the mouse side, 1000Hz polling reports every 1ms, 8000Hz every 0.125ms. A screen only draws one cursor position per frame, so the extra reports inside a single frame are invisible — the bottleneck is the screen, not the mouse.</p>
+      <p data-i18n="c12.p2">The honest rule: polling rate should at least keep up with refresh rate. 1000Hz is plenty for 60Hz, and still enough at 144Hz. Only above 240Hz is 2000–4000Hz worth it; save 8000Hz for 360Hz-plus screens and a strong CPU — on a mid-range PC, 8000Hz can stutter because the CPU can't keep up. Pick the screen first, then the polling rate, not the other way round.</p>
+    </article>
   </div>
 </main>
 
@@ -184,6 +190,9 @@ en: {
 "c11.tag":"STICKS","c11.t":"Why Hall-Effect Sticks Don't Drift",
 "c11.p1":"A traditional stick reads position with a carbon-film potentiometer: a metal wiper slides along a carbon track, and the resistance tells the controller where the stick is. The flaw is built in — contact means wear. Once the carbon film wears even a little, the center voltage shifts, and your character starts walking on its own while the stick sits dead center. That is drift.",
 "c11.p2":"Hall-effect sticks change the method: a small magnet sits under the stick, and a Hall sensor measures the magnetic field to read position — nothing touches anything along the way. No friction, no wear, so the main cause of drift is gone. Honestly, they are not indestructible: a misaligned magnet or bad calibration can still throw the center off. But \"drifts by itself after months of use\" is basically over.",
+"c12.tag":"REFRESH & POLLING","c12.t":"Match Your Monitor to Your Mouse: Don't Waste 8000Hz",
+"c12.p1":"Do the math first: a 60Hz screen draws one frame every 16.7ms, 144Hz every 6.9ms, 240Hz every 4.2ms. On the mouse side, 1000Hz polling reports every 1ms, 8000Hz every 0.125ms. A screen only draws one cursor position per frame, so the extra reports inside a single frame are invisible — the bottleneck is the screen, not the mouse.",
+"c12.p2":"The honest rule: polling rate should at least keep up with refresh rate. 1000Hz is plenty for 60Hz, and still enough at 144Hz. Only above 240Hz is 2000–4000Hz worth it; save 8000Hz for 360Hz-plus screens and a strong CPU — on a mid-range PC, 8000Hz can stutter because the CPU can't keep up. Pick the screen first, then the polling rate, not the other way round.",
 "cta.btn":"See the Pads Behind the Science","footer.rights":"All rights reserved."
 },
 zh: {
@@ -224,6 +233,9 @@ zh: {
 "c11.tag":"手柄摇杆","c11.t":"霍尔摇杆为什么不会漂移",
 "c11.p1":"传统摇杆靠碳膜电位器量位置：一根金属触针贴着碳膜来回滑动，靠电阻变化告诉手柄摇杆在哪。毛病就出在这儿——只要有接触，就一定会磨。碳膜磨薄一点，中心点电压就偏一点，摇杆明明在正中间，游戏里的人物却自己往一边走，这就是漂移。",
 "c11.p2":"霍尔摇杆换了个办法：摇杆下面装一块小磁铁，旁边放霍尔传感器，靠磁场强弱量位置，全程没有任何接触。没有摩擦就没有磨损，漂移最大的那个病根就没了。说句实话：它也不是永不坏——磁铁装歪、校准不准一样会偏，但“用久了自己漂”这件事，霍尔摇杆基本告别了。",
+"c12.tag":"刷新率","c12.t":"显示器刷新率配鼠标回报率：怎么搭才不浪费",
+"c12.p1":"先把两个时间算清楚：60Hz 的屏幕每 16.7 毫秒才画一帧，144Hz 是 6.9 毫秒，240Hz 是 4.2 毫秒；鼠标那边，1000Hz 回报率每 1 毫秒上报一次，8000Hz 是每 0.125 毫秒一次。屏幕一帧只画一个位置，所以同一帧里多报的那几十次位置，眼睛根本看不到——瓶颈在屏幕，不在鼠标。",
+"c12.p2":"搭配的实在算法：回报率至少要跟得上刷新率。60Hz 配 1000Hz 绰绰有余，144Hz 用 1000Hz 也够；240Hz 以上才值得开到 2000–4000Hz，8000Hz 留给 360Hz 以上的屏幕和够强的 CPU——中端电脑开 8000Hz 反而可能因为 CPU 扛不住而卡顿。先看屏幕，再定回报率，别倒过来花钱。",
 "cta.btn":"看看这些科技背后的垫子","footer.rights":"保留所有权利。"
 }};
 let lang = "zh";
