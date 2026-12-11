@@ -357,27 +357,44 @@
     },220);
   });
 
-  // 八音盒旋律（WebAudio 原创琶音）
+  // 浪漫钢琴：卡农主题（帕赫贝尔，公版旋律，WebAudio 合成）
   var audioCtx=null, playing=false, timer=null;
-  var melody=[523.25,659.25,783.99,1046.5,783.99,659.25,587.33,659.25,523.25,440,523.25,659.25,587.33,523.25,493.88,523.25];
+  function mf(m){ return 440*Math.pow(2,(m-69)/12); }
+  // 每小节：[低音, 和弦音..., 旋律8个八分音符]
+  var canon = [
+    {bass:50, chord:[57,62,66], mel:[78,76,74,73,71,69,71,73]},
+    {bass:45, chord:[52,57,61], mel:[74,73,71,69,67,66,67,64]},
+    {bass:47, chord:[54,59,62], mel:[66,64,62,61,59,57,59,61]},
+    {bass:42, chord:[49,54,57], mel:[62,61,59,57,55,54,55,52]},
+    {bass:43, chord:[50,55,59], mel:[59,57,55,54,52,50,52,54]},
+    {bass:50, chord:[57,62,66], mel:[55,54,52,50,52,54,55,57]},
+    {bass:43, chord:[50,55,59], mel:[59,62,64,66,67,66,64,62]},
+    {bass:45, chord:[52,57,61], mel:[61,64,66,69,71,69,66,64]}
+  ];
   var step=0;
-  function note(freq){
-    var o=audioCtx.createOscillator(), g=audioCtx.createGain();
-    o.type='sine'; o.frequency.value=freq;
+  function piano(freq, vol, dur){
     var t=audioCtx.currentTime;
-    g.gain.setValueAtTime(0,t);
-    g.gain.linearRampToValueAtTime(.16,t+.02);
-    g.gain.exponentialRampToValueAtTime(.0001,t+1.6);
-    o.connect(g); g.connect(audioCtx.destination);
-    o.start(t); o.stop(t+1.7);
-    // 高八度泛音，八音盒感
-    var o2=audioCtx.createOscillator(), g2=audioCtx.createGain();
-    o2.type='sine'; o2.frequency.value=freq*2;
-    g2.gain.setValueAtTime(0,t);
-    g2.gain.linearRampToValueAtTime(.045,t+.02);
-    g2.gain.exponentialRampToValueAtTime(.0001,t+.9);
-    o2.connect(g2); g2.connect(audioCtx.destination);
-    o2.start(t); o2.stop(t+1);
+    [[1,vol],[2,vol*.35],[3,vol*.12]].forEach(function(p){
+      var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+      o.type='sine'; o.frequency.value=freq*p[0];
+      g.gain.setValueAtTime(0,t);
+      g.gain.linearRampToValueAtTime(p[1],t+.015);
+      g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(t); o.stop(t+dur+.1);
+    });
+  }
+  function playStep(){
+    var bar = canon[Math.floor(step/8)%canon.length];
+    var pos = step%8;
+    if (pos===0){
+      piano(mf(bar.bass), .20, 3.2);
+      bar.chord.forEach(function(m,i){
+        setTimeout(function(){ if(playing) piano(mf(m), .07, 2.6); }, i*140);
+      });
+    }
+    piano(mf(bar.mel[pos]), .16, 1.8);
+    step++;
   }
   var musicBtn=document.getElementById('musicBtn');
   function toggleMusic(){
@@ -386,12 +403,11 @@
       clearInterval(timer); playing=false; musicBtn.textContent='♪'; musicBtn.style.opacity=.75;
     } else {
       audioCtx.resume(); playing=true; musicBtn.textContent='♫'; musicBtn.style.opacity=1;
-      note(melody[step++%melody.length]);
-      timer=setInterval(function(){ note(melody[step++%melody.length]); },620);
+      playStep();
+      timer=setInterval(playStep, 460);
     }
   }
   musicBtn.addEventListener('click', toggleMusic);
-
 
   // 暗号锁
   var LOCK_HASH = '4fb395f189a0702084beb135686d677b7fd9a73a97613423457f157c91ffc484';
