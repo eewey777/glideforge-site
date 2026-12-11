@@ -164,6 +164,18 @@
   .lock-err { min-height:20px; font-size:13.5px; color:#ff9ec4; letter-spacing:.15em; }
   @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)} }
   .shake { animation:shake .45s ease; }
+
+  .gallery { margin-top:44px; }
+  .gallery-title { text-align:center; font-size:14px; letter-spacing:.5em; text-indent:.5em; color:#e8b7d4; margin-bottom:16px; }
+  .gallery-card {
+    display:flex; align-items:center; gap:14px; padding:18px 20px; text-decoration:none;
+    background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.14);
+    border-radius:18px; backdrop-filter:blur(8px);
+  }
+  .g-date { font-size:13px; color:#c9a8d8; letter-spacing:.08em; }
+  .g-name { flex:1; font-size:16px; color:#ffe3ef; letter-spacing:.06em; }
+  .g-arrow { font-size:22px; color:#ff8fb8; }
+  .gallery-note { text-align:center; margin-top:14px; font-size:13px; color:#bfa3d4; letter-spacing:.25em; text-indent:.25em; }
 </style>
 </head>
 <body>
@@ -182,7 +194,7 @@
 </div>
 
 <div id="gate">
-  <div class="gate-tip">有一封信 · 写给你</div>
+  <div class="gate-tip">有一份礼物 · 写给你</div>
   <div class="envelope" id="envelope" role="button" aria-label="打开信封">
     <div class="env-body"></div>
     <div class="env-flap"></div>
@@ -208,27 +220,27 @@
 
     <div class="letter">
       <div class="dear">晓：</div>
-      <p>2015 年 9 月 20 日那天，我还不知道，一个普普通通的日子，会变成我往后每一天的开始。</p>
-      <p>四千一百天。说长不长，是十一年多一点；说短不短，足够让一个人的名字，从"认识"变成"习惯"，再变成心里最柔软的那个位置。</p>
-      <p>这些年，世界变了很多，我也变了很多。唯一没变的，是想到你的时候，心里那一下轻轻的动静——和第一天，一模一样。</p>
-      <p>这个页面只为你一个人存在。以后不管隔多久打开它，上面的天数都会一直往上走，就像我对你的心意，只增不减。</p>
+      <p>我为你挑了一份礼物。</p>
+      <p>挑的时候想了很多：要好看，要耐用，要配得上你。逛了很久，比了又比，最后停在它面前——一只黑色的包，简单，经典。就像我对你的心意，不花哨，但经得起时间。</p>
+      <p>四千一百天了。我送出的不只是一个包，是想告诉你：这些年，你在我心里从来不是"顺便"，一直是"最重要"。</p>
+      <p>以后你背着它出门，每一次打开，都记得有一个人，在惦记你。</p>
       <div class="heart-line">♥ ♥ ♥</div>
-      <p style="text-indent:0; text-align:center; font-weight:700; color:#b81f52;">晓，我喜欢你。从 2015 年，到以后每一年。</p>
+      <p style="text-indent:0; text-align:center; font-weight:700; color:#b81f52;">晓，我喜欢你。礼物会旧，心意不会。</p>
       <div class="sign">—— 一个把你放在心上的人</div>
     </div>
 
     <div class="promise">
-      <div class="card"><div class="ico">🌙</div><div>
-        <h3>2015 · 初见</h3>
-        <p>那一年秋天，故事开始。从那天起，我的日历里多了一个最重要的日期。</p>
+      <div class="card"><div class="ico">🎁</div><div>
+        <h3>挑选 · 用心</h3>
+        <p>为你挑礼物的时候，我像个第一次送礼物的人，紧张又认真。最后选定它，就像当年遇见你——就是它了。</p>
       </div></div>
-      <div class="card"><div class="ico">✨</div><div>
-        <h3>这些年 · 陪伴</h3>
-        <p>四千多个日夜，快乐想第一个告诉你，疲惫时想到的也是你。你早已是我生活的一部分。</p>
+      <div class="card"><div class="ico">👜</div><div>
+        <h3>为什么是它</h3>
+        <p>黑色百搭，金扣亮眼，什么场合都撑得住。希望它陪你去很多地方，就像我想陪你走很远的路。</p>
       </div></div>
       <div class="card"><div class="ico">💫</div><div>
         <h3>以后 · 每一年</h3>
-        <p>天数还会一直涨下去。我想陪你把后面的每一年，都过成值得纪念的样子。</p>
+        <p>礼物只是借口。真正的礼物，是往后的每一年，我都在。</p>
       </div></div>
     </div>
 
@@ -238,7 +250,18 @@
       <div id="sweetLine"></div>
     </div>
 
-    <div class="foot">给晓 · 只属于你<br>2015.09.20 — FOREVER</div>
+
+    <div class="gallery">
+      <div class="gallery-title">时 光 长 廊</div>
+      <a class="gallery-card" href="amy-20261211.html">
+        <span class="g-date">2026.12.11</span>
+        <span class="g-name">第一期 · 初见页</span>
+        <span class="g-arrow">›</span>
+      </a>
+      <div class="gallery-note">我们的故事，一期一期往下写</div>
+    </div>
+
+    <div class="foot">礼物期 · 2026.12.11<br>给晓 · 只属于你 · 2015.09.20 — FOREVER</div>
   </div>
 </div>
 
@@ -308,6 +331,7 @@
     '四千一百天了，还是心动。',
     '世界很大，我只想走向你。',
     '晓，这个名字我念了十一年。',
+    '这份礼物，挑了很久，只为你。',
     '以后的每一年，都想有你。',
     '你是我平淡日子里，最想留住的例外。',
     '喜欢你这件事，我打算一直做下去。'
