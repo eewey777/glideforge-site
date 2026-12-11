@@ -130,11 +130,56 @@
     12% { opacity:1; }
     100% { transform:translateY(-78vh) scale(1.25) rotate(24deg); opacity:0; }
   }
+
+  /* 暗号锁 */
+  #lock {
+    position:fixed; inset:0; z-index:20; display:flex; flex-direction:column;
+    align-items:center; justify-content:center; gap:22px; padding:24px;
+    background: radial-gradient(ellipse at 50% 40%, #3a1c66 0%, #140a28 78%);
+    transition: opacity .8s ease, visibility .8s;
+  }
+  #lock.open { opacity:0; visibility:hidden; }
+  .lock-seal {
+    width:84px; height:84px; border-radius:50%;
+    background: radial-gradient(circle at 35% 30%, #e75480, #b81f52 72%);
+    display:flex; align-items:center; justify-content:center;
+    font-size:38px; color:#ffe9f2; font-weight:700;
+    box-shadow:0 10px 30px rgba(184,31,82,.5), inset 0 0 0 3px rgba(255,255,255,.25);
+    animation: floaty 3.2s ease-in-out infinite;
+  }
+  .lock-tip { font-size:15px; letter-spacing:.35em; text-indent:.35em; color:#e8c9e0; }
+  .lock-row { display:flex; gap:10px; }
+  #lockInput {
+    width:180px; padding:14px 16px; font-size:22px; text-align:center; letter-spacing:.4em; text-indent:.4em;
+    color:#fff; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.28);
+    border-radius:14px; outline:none;
+  }
+  #lockInput:focus { border-color:#ff8fb8; }
+  #lockBtn {
+    padding:14px 22px; font-size:16px; letter-spacing:.2em; text-indent:.2em; cursor:pointer;
+    color:#fff; border:none; border-radius:14px;
+    background:linear-gradient(150deg,#ff7ba9,#d6336c);
+    box-shadow:0 10px 26px rgba(214,51,108,.45);
+  }
+  .lock-err { min-height:20px; font-size:13.5px; color:#ff9ec4; letter-spacing:.15em; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 20%{transform:translateX(-9px)} 40%{transform:translateX(9px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(6px)} }
+  .shake { animation:shake .45s ease; }
 </style>
 </head>
 <body>
 <canvas id="stars"></canvas>
 <canvas id="hearts"></canvas>
+
+
+<div id="lock">
+  <div class="lock-seal">晓</div>
+  <div class="lock-tip">输 入 暗 号</div>
+  <div class="lock-row" id="lockRow">
+    <input id="lockInput" type="tel" inputmode="numeric" autocomplete="off" placeholder="······" maxlength="12">
+    <button id="lockBtn">打开</button>
+  </div>
+  <div class="lock-err" id="lockErr"></div>
+</div>
 
 <div id="gate">
   <div class="gate-tip">有一封信 · 写给你</div>
@@ -322,6 +367,29 @@
     }
   }
   musicBtn.addEventListener('click', toggleMusic);
+
+
+  // 暗号锁
+  var LOCK_HASH = '4fb395f189a0702084beb135686d677b7fd9a73a97613423457f157c91ffc484';
+  var lockEl = document.getElementById('lock');
+  function unlock(){ lockEl.classList.add('open'); }
+  if (sessionStorage.getItem('xiao-unlocked') === '1') unlock();
+  async function tryUnlock(){
+    var v = document.getElementById('lockInput').value.trim();
+    var buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(v));
+    var hex = Array.from(new Uint8Array(buf)).map(function(b){ return b.toString(16).padStart(2,'0'); }).join('');
+    if (hex === LOCK_HASH){
+      sessionStorage.setItem('xiao-unlocked','1');
+      unlock();
+    } else {
+      var row = document.getElementById('lockRow');
+      row.classList.remove('shake'); void row.offsetWidth; row.classList.add('shake');
+      document.getElementById('lockErr').textContent = '暗号不对，再想想 ♥';
+      document.getElementById('lockInput').value = '';
+    }
+  }
+  document.getElementById('lockBtn').addEventListener('click', tryUnlock);
+  document.getElementById('lockInput').addEventListener('keydown', function(e){ if(e.key==='Enter') tryUnlock(); });
 
   // 打开信封
   document.getElementById('envelope').addEventListener('click', function(e){
