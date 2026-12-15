@@ -145,6 +145,12 @@ footer a{color:var(--muted)}
       <p data-i18n="c13.p1">In the shop people often pick up two mice that both weigh, say, 60 grams — one feels glued to the hand, the other feels like it resists every flick. The difference is where the weight sits. Battery, board and scroll wheel all have to go somewhere, and if most of the mass ends up at the front or the back, the center of gravity moves with it. Flicking is not just sliding; the mouse also rotates around your grip, and mass sitting far from that pivot takes more effort to start — and to stop.</p>
       <p data-i18n="c13.p2">A quick test: pinch the mouse at the middle of both sides and lift. If one end dives, that is where the weight lives. For most grips, a center of gravity near the middle of the mouse, balanced left to right, is the easiest to control — lifts stay level and stops land where you meant them to. So do not shop by grams alone: a mouse a few grams heavier but evenly balanced can feel quicker than a lighter one that is nose-heavy. Pick it up, flick it, stop it — your hand will tell you more than the spec sheet.</p>
     </article>
+    <article class="card">
+      <div class="tag" data-i18n="c14.tag">连接延迟</div>
+      <h2 data-i18n="c14.t">2.4G、蓝牙、有线：三种连接的延迟到底差多少</h2>
+      <p data-i18n="c14.p1">先说清一个误会：2.4G 接收器和蓝牙用的都是 2.4GHz 频段，差别不在频段，在协议。电竞外设走有线或专用 2.4G 接收器时，通常能做到 1000Hz 回报率，也就是每 1 毫秒上报一次位置和按键；蓝牙为了省电和通用兼容，常见上限只有约 125Hz，每 8 毫秒才上报一次。光是等下一次上报，蓝牙平均就多等约 3.5 毫秒，再加上协议处理，整条链路通常比有线和 2.4G 慢几毫秒到十几毫秒——具体多少看设备实现，但量级就是这样。</p>
+      <p data-i18n="c14.p2">有线和 2.4G 之间呢？同样是 1000Hz 时，两者的差距通常在 1 毫秒量级，绝大多数人感觉不出来，真正容易出问题的反而是接收器离得太远、被机箱挡住或周围无线干扰太强。说句实话：蓝牙的长处是省电、免接收器、多设备切换，办公和日常用完全够；打 FPS 就切到 2.4G 接收器或有线。还有一点别混：蓝牙耳机的音频延迟是编码和缓冲的另一笔账，不能拿来推鼠标键盘。</p>
+    </article>
   </div>
 </main>
 
@@ -203,6 +209,10 @@ en: {
 "c13.t":"Why Weight Balance Matters More Than Total Weight",
 "c13.p1":"In the shop people often pick up two mice that both weigh, say, 60 grams — one feels glued to the hand, the other feels like it resists every flick. The difference is where the weight sits. Battery, board and scroll wheel all have to go somewhere, and if most of the mass ends up at the front or the back, the center of gravity moves with it. Flicking is not just sliding; the mouse also rotates around your grip, and mass sitting far from that pivot takes more effort to start — and to stop.",
 "c13.p2":"A quick test: pinch the mouse at the middle of both sides and lift. If one end dives, that is where the weight lives. For most grips, a center of gravity near the middle of the mouse, balanced left to right, is the easiest to control — lifts stay level and stops land where you meant them to. So do not shop by grams alone: a mouse a few grams heavier but evenly balanced can feel quicker than a lighter one that is nose-heavy. Pick it up, flick it, stop it — your hand will tell you more than the spec sheet.",
+"c14.tag":"CONNECTION LATENCY",
+"c14.t":"2.4GHz, Bluetooth or Wired: How Much Latency Does Each Add?",
+"c14.p1":"First, a common mix-up: a 2.4GHz dongle and Bluetooth both use the 2.4GHz band — the difference is the protocol, not the frequency. Wired gear and gaming gear on its own 2.4GHz receiver typically report at 1000Hz, once every 1ms. Bluetooth, built for low power and universal compatibility, commonly tops out around 125Hz — one report every 8ms. Just waiting for the next report costs Bluetooth about 3.5ms extra on average, and with protocol handling on top, the whole link usually runs a few to a dozen-plus milliseconds behind wired and 2.4GHz. The exact figure depends on the implementation, but that is the order of magnitude.",
+"c14.p2":"And wired versus 2.4GHz? At the same 1000Hz, the gap is typically on the order of 1ms — almost nobody can feel it. What actually causes trouble is a receiver placed too far away, hidden behind the case, or drowned in wireless interference. Honestly: Bluetooth earns its keep with low power, no dongle and multi-device switching, and it is plenty for office and everyday use. For FPS, switch to the 2.4GHz receiver or a cable. One more thing not to mix up: Bluetooth headphone audio delay is a separate bill from codecs and buffering — it says nothing about mice and keyboards.",
 "cta.btn":"See the Pads Behind the Science","footer.rights":"All rights reserved."
 },
 zh: {
@@ -250,6 +260,10 @@ zh: {
 "c13.t":"鼠标重量分布为什么比总重量更重要",
 "c13.p1":"店里常有人拿起两只鼠标掂量：假设都是 60 克，一只跟手，另一只总觉得甩不动。差别不在总重量，在重量放在哪儿。电池、主板、滚轮都得有地方放，要是大部分质量都堆在前头或后头，重心就跟着跑偏。甩枪不只是平移，鼠标还会绕着你的握持点转动——质量离这个转动中心越远，启动和停下就越费劲。",
 "c13.p2":"有个土办法：捏住鼠标两侧中间提起来，哪头先往下沉，重心就偏向哪头。对大多数握法来说，重心接近鼠标中部、左右对称的最容易控制：抬起复位不歪，急停也停在你想停的位置。所以别只盯着克数买：一只重几克但分布均匀的鼠标，手感可能比一只更轻却头重脚轻的还利索。拿起来甩两下、停两下，你的手比参数表更会说话。",
+"c14.tag":"连接延迟",
+"c14.t":"2.4G、蓝牙、有线：三种连接的延迟到底差多少",
+"c14.p1":"先说清一个误会：2.4G 接收器和蓝牙用的都是 2.4GHz 频段，差别不在频段，在协议。电竞外设走有线或专用 2.4G 接收器时，通常能做到 1000Hz 回报率，也就是每 1 毫秒上报一次位置和按键；蓝牙为了省电和通用兼容，常见上限只有约 125Hz，每 8 毫秒才上报一次。光是等下一次上报，蓝牙平均就多等约 3.5 毫秒，再加上协议处理，整条链路通常比有线和 2.4G 慢几毫秒到十几毫秒——具体多少看设备实现，但量级就是这样。",
+"c14.p2":"有线和 2.4G 之间呢？同样是 1000Hz 时，两者的差距通常在 1 毫秒量级，绝大多数人感觉不出来，真正容易出问题的反而是接收器离得太远、被机箱挡住或周围无线干扰太强。说句实话：蓝牙的长处是省电、免接收器、多设备切换，办公和日常用完全够；打 FPS 就切到 2.4G 接收器或有线。还有一点别混：蓝牙耳机的音频延迟是编码和缓冲的另一笔账，不能拿来推鼠标键盘。",
 "cta.btn":"看看这些科技背后的垫子","footer.rights":"保留所有权利。"
 }};
 let lang = "zh";
