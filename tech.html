@@ -151,6 +151,12 @@ footer a{color:var(--muted)}
       <p data-i18n="c14.p1">先说清一个误会：2.4G 接收器和蓝牙用的都是 2.4GHz 频段，差别不在频段，在协议。电竞外设走有线或专用 2.4G 接收器时，通常能做到 1000Hz 回报率，也就是每 1 毫秒上报一次位置和按键；蓝牙为了省电和通用兼容，常见上限只有约 125Hz，每 8 毫秒才上报一次。光是等下一次上报，蓝牙平均就多等约 3.5 毫秒，再加上协议处理，整条链路通常比有线和 2.4G 慢几毫秒到十几毫秒——具体多少看设备实现，但量级就是这样。</p>
       <p data-i18n="c14.p2">有线和 2.4G 之间呢？同样是 1000Hz 时，两者的差距通常在 1 毫秒量级，绝大多数人感觉不出来，真正容易出问题的反而是接收器离得太远、被机箱挡住或周围无线干扰太强。说句实话：蓝牙的长处是省电、免接收器、多设备切换，办公和日常用完全够；打 FPS 就切到 2.4G 接收器或有线。还有一点别混：蓝牙耳机的音频延迟是编码和缓冲的另一笔账，不能拿来推鼠标键盘。</p>
     </article>
+    <article class="card">
+      <div class="tag" data-i18n="c15.tag">手柄扳机</div>
+      <h2 data-i18n="c15.t">手柄扳机锁适合什么游戏、不适合什么游戏</h2>
+      <p data-i18n="c15.p1">先说清扳机锁是干什么的：普通扳机是模拟量，压多少就报多少；锁上之后行程被物理挡住，有些手柄干脆切换成短行程的微动开关，手指动一小段就到底。射击游戏里开火本来就是“开或关”，根本用不上半压，这时短行程就是纯赚——扣下去更快，松开复位也更利索，连点和快速跟枪都更跟手。动作游戏里把扳机当普通按键用的，同样适合锁。</p>
+      <p data-i18n="c15.p2">不适合的是把扳机当油门用的游戏：赛车里油门和刹车靠的就是压多少给多少，锁死之后只剩“没有”和“给满”，起步容易打滑、刹车容易抱死；飞行类、以及需要半压瞄准或蓄力的游戏同理。还有个实操提醒：锁上之后记得在手柄软件或游戏里把扳机触发范围调好，或确认手柄会自动重映射，不然系统还在等你压满，锁住的行程可能永远到不了 100%。一句话：扳机当开关用就锁，当油门用就放开。</p>
+    </article>
   </div>
 </main>
 
@@ -213,6 +219,10 @@ en: {
 "c14.t":"2.4GHz, Bluetooth or Wired: How Much Latency Does Each Add?",
 "c14.p1":"First, a common mix-up: a 2.4GHz dongle and Bluetooth both use the 2.4GHz band — the difference is the protocol, not the frequency. Wired gear and gaming gear on its own 2.4GHz receiver typically report at 1000Hz, once every 1ms. Bluetooth, built for low power and universal compatibility, commonly tops out around 125Hz — one report every 8ms. Just waiting for the next report costs Bluetooth about 3.5ms extra on average, and with protocol handling on top, the whole link usually runs a few to a dozen-plus milliseconds behind wired and 2.4GHz. The exact figure depends on the implementation, but that is the order of magnitude.",
 "c14.p2":"And wired versus 2.4GHz? At the same 1000Hz, the gap is typically on the order of 1ms — almost nobody can feel it. What actually causes trouble is a receiver placed too far away, hidden behind the case, or drowned in wireless interference. Honestly: Bluetooth earns its keep with low power, no dongle and multi-device switching, and it is plenty for office and everyday use. For FPS, switch to the 2.4GHz receiver or a cable. One more thing not to mix up: Bluetooth headphone audio delay is a separate bill from codecs and buffering — it says nothing about mice and keyboards.",
+"c15.tag":"TRIGGERS",
+"c15.t":"Trigger Stops: Great for Shooters, Wrong for Racing",
+"c15.p1":"First, what a trigger stop does: a normal trigger is analog — it reports exactly how far you press it. Lock it, and the travel is physically blocked; some controllers switch to a short-travel microswitch instead, so a small finger movement bottoms it out. In a shooter, firing is simply on or off — a half-press buys you nothing — so short travel is pure gain: the shot goes off sooner, the reset is quicker, and rapid taps and follow-up shots feel snappier. The same goes for action games where the trigger is just another button.",
+"c15.p2":"Where it hurts is any game that uses the trigger as a throttle. In racing, throttle and brake live on how far you press; lock the travel and you are left with nothing or everything — wheelspin off the line and brakes that grab instead of bite. Flight games, and anything with half-press aiming or charging, are the same story. One practical warning: after locking, set the trigger range in the controller software or the game, or confirm the controller remaps it automatically — otherwise the system still waits for a full press your locked trigger can never reach, and 100% never happens. The rule is simple: if the trigger is a switch, lock it; if it is a throttle, leave it free.",
 "cta.btn":"See the Pads Behind the Science","footer.rights":"All rights reserved."
 },
 zh: {
@@ -264,6 +274,10 @@ zh: {
 "c14.t":"2.4G、蓝牙、有线：三种连接的延迟到底差多少",
 "c14.p1":"先说清一个误会：2.4G 接收器和蓝牙用的都是 2.4GHz 频段，差别不在频段，在协议。电竞外设走有线或专用 2.4G 接收器时，通常能做到 1000Hz 回报率，也就是每 1 毫秒上报一次位置和按键；蓝牙为了省电和通用兼容，常见上限只有约 125Hz，每 8 毫秒才上报一次。光是等下一次上报，蓝牙平均就多等约 3.5 毫秒，再加上协议处理，整条链路通常比有线和 2.4G 慢几毫秒到十几毫秒——具体多少看设备实现，但量级就是这样。",
 "c14.p2":"有线和 2.4G 之间呢？同样是 1000Hz 时，两者的差距通常在 1 毫秒量级，绝大多数人感觉不出来，真正容易出问题的反而是接收器离得太远、被机箱挡住或周围无线干扰太强。说句实话：蓝牙的长处是省电、免接收器、多设备切换，办公和日常用完全够；打 FPS 就切到 2.4G 接收器或有线。还有一点别混：蓝牙耳机的音频延迟是编码和缓冲的另一笔账，不能拿来推鼠标键盘。",
+"c15.tag":"手柄扳机",
+"c15.t":"手柄扳机锁适合什么游戏、不适合什么游戏",
+"c15.p1":"先说清扳机锁是干什么的：普通扳机是模拟量，压多少就报多少；锁上之后行程被物理挡住，有些手柄干脆切换成短行程的微动开关，手指动一小段就到底。射击游戏里开火本来就是“开或关”，根本用不上半压，这时短行程就是纯赚——扣下去更快，松开复位也更利索，连点和快速跟枪都更跟手。动作游戏里把扳机当普通按键用的，同样适合锁。",
+"c15.p2":"不适合的是把扳机当油门用的游戏：赛车里油门和刹车靠的就是压多少给多少，锁死之后只剩“没有”和“给满”，起步容易打滑、刹车容易抱死；飞行类、以及需要半压瞄准或蓄力的游戏同理。还有个实操提醒：锁上之后记得在手柄软件或游戏里把扳机触发范围调好，或确认手柄会自动重映射，不然系统还在等你压满，锁住的行程可能永远到不了 100%。一句话：扳机当开关用就锁，当油门用就放开。",
 "cta.btn":"看看这些科技背后的垫子","footer.rights":"保留所有权利。"
 }};
 let lang = "zh";
